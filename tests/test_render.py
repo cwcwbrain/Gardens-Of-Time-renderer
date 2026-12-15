@@ -299,6 +299,19 @@ class RealRenderTests(unittest.TestCase):
                 self.assertEqual(im.size,tuple(r['solution_dimensions']) if name=='scene_solution.png' else (1280,758))
                 self.assertEqual(im.getchannel('A').getextrema(),(255,255))
 
+    def test_empty_uses_only_the_original_full_stage_plate(self):
+        from gardens.render import load_scene, sprite_for
+        movie,tl,_,_,_,resolve = load_scene(GIZA,with_context=True)
+        frame=tl.state_at(self.report['snapshot_frame'])
+        oid=min(frame,key=lambda i:frame[i]['depth'])
+        self.assertEqual(self.report['empty_layer_ids'],[oid])
+        tile,element,_=sprite_for(resolve(tl.id),oid)
+        b,g,r,a=movie.stage['bgra']
+        with Image.open(self.out/'scene_empty.png') as empty:
+            expected=Image.alpha_composite(Image.new('RGBA',empty.size,(r,g,b,a)),
+                                           warp_sprite(tile,element,frame[oid],empty.size))
+            self.assertEqual(empty.tobytes(),expected.tobytes())
+
     def test_empty_removes_objects_solution_marks_visible_targets(self):
         with Image.open(self.out/'scene_empty.png') as a,Image.open(self.out/'scene_complete.png') as b,Image.open(self.out/'scene_solution.png') as c:
             self.assertIsNotNone(ImageChops.difference(a,b).convert('RGB').getbbox())

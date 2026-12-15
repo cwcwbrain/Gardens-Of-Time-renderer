@@ -63,3 +63,9 @@ def full_base(entry, names, size):
         return False
     alpha = tile.getchannel('A')
     return alpha.getextrema()[0] >= 224 and alpha.histogram()[255] >= size[0]*size[1]*.99
+
+
+def is_stage_plate(alpha, size):
+    """A full native backdrop may have faint alpha noise from atlas compression."""
+    return (alpha.size == size and alpha.getextrema()[0] >= 192
+            and sum((255-v)*n for v,n in enumerate(alpha.histogram())) <= size[0]*size[1])

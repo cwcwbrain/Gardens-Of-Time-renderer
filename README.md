@@ -834,11 +834,24 @@ Even structurally sound experimental previews return incomplete. Missing Item
 Managers leave explicit errors and no verified labels. A failed batch download
 remains failed. Unsupported bundles can still yield no image.
 
-The empty-view filter checks for a nearly opaque first numbered plate and
-multiple scattered plates after hidden items. This is a heuristic. Review
-empty_omitted_background_ids before adopting a new scene. It omitted 114 and
-147 for ItalyWoodenCarriageInterior, preserving the complete and solution
-hashes. FashionShowBackstage has a single frame with flipflop 105 and featherboa
+The empty view uses only the first full-stage, near-opaque background
+sprite when available. Later decorations, animations and props marked bg_
+remain in the complete and solution images. A scene without a qualifying
+single backdrop uses the previous multipart fallback. Check empty_base_id
+and empty_layer_ids in validation_report.json. Art already painted into the
+base cannot be separated by this rule.
+
+For the experimental park scene in Windows Command Prompt, run this one line.
+
+```cmd
+python gardens_renderer.py --scene ParcodeiMostriSTD --render --experimental-modes --output park-output
+```
+
+Look under park-output/scenes/ParcodeiMostriSTD/experimental/STD/incomplete.
+The verified backdrop is object 47. The STD target tiles have no visible
+pixels, so the solution index remains empty and the command returns 1.
+
+FashionShowBackstage has a single frame with flipflop 105 and featherboa
 148 outside the 1280 by 758 stage. The reviewed Loch Ness bundle retains its
 original water layers and is marked incomplete for visible banding. Older
 checkpoint passes are not rewritten by these checks.

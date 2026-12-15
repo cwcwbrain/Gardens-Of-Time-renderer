@@ -510,7 +510,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     # The GAF stage explicitly supplies its clear color; retain it under
     # antialiased texture-edge pixels rather than inventing an opaque fill.
     empty=Image.new('RGBA',size,(r,g,b,a)); complete=Image.new('RGBA',size,(r,g,b,a))
-    from .backgrounds import loose_plates, full_base
+    from .backgrounds import loose_plates, full_base, is_stage_plate
     from .reveal import choose_covers
     diagnostic_ids = []
     if static_diagnostic:
@@ -528,15 +528,29 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
         omitted = []
     # Keep original pose and plate decisions independent of manual visibility.
     ordered = [entry for entry in ordered if entry[0] not in manual]
+    plate_id = None
+    empty_layers = []
     for entry in ordered:
         try: layer=layer_for(entry)
         except (RenderError,KeyError) as exc:
             issues.append(str(exc));rowmap[entry[0]]['status']='unsupported';continue
         complete=Image.alpha_composite(complete,layer)
-        # Both verified clues and unverified named objects
-        # belong in the complete/solution views, not in the empty background.
-        if entry[0] not in items and entry[0] not in unresolved_names and entry[0] not in omitted:
+        oid,placement,tile,_ = entry
+        if plate_id is not None or oid in items or oid in unresolved_names:
+            continue
+        # The first solid, full-stage plate is sufficient. Later bg_* sprites
+        # can be standalone props even when no Item Manager clues are bound.
+        if (tile is not None and placement['mask'] is None
+                and (is_background(tl.names.get(oid,'')) or (not background_signatures and full_base(entry,tl.names,size)))
+                and is_stage_plate(layer.getchannel('A'),size)):
+            plate_id = oid
+            empty_layers = [oid]
+            empty = Image.alpha_composite(Image.new('RGBA',size,(r,g,b,a)),layer)
+        elif oid not in omitted:
+            empty_layers.append(oid)
             empty=Image.alpha_composite(empty,layer)
+    if plate_id is not None:
+        omitted = [e[0] for e in ordered if e[0]!=plate_id and is_background(tl.names.get(e[0],''))]
     base_id = None
     if not background_signatures:
         if ordered and ordered[0][0] not in items and full_base(ordered[0],tl.names,size):
@@ -624,9 +638,11 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             'item_manager_complete':manager_complete,'warnings':warnings,
             'findable_item_manager_entries':len(item_manager)-len(animation_keys),
             'matched_item_manager_entries':len({item['manager_key'] for item in items.values()}),
-            'empty_excluded_object_ids':sorted(set(items)|set(unresolved_names)),
+            'empty_excluded_object_ids':sorted((set(items)|set(unresolved_names)|set(state))-set(empty_layers)),
+            'empty_layer_ids':empty_layers,'empty_base_id':plate_id,
             'unnamed_native_base_id':base_id,'empty_omitted_background_ids':omitted,
-            'empty_policy':'Omit clues, unverified named objects and scattered prop plates over a full base',
+            'empty_policy':('First full-stage background only' if plate_id is not None else
+                            'Multipart fallback without clues, unverified named objects or scattered prop plates'),
             'unresolved_named_objects':unresolved_names,'extra_named_objects':unresolved_names,
             'target_scope':'Every findable Item Manager entry must be matched and visible; extra named visuals are unmarked, nonblocking warnings',
             'inactive_at_snapshot':inactive,'excluded_gameplay_objects':excluded,'animation_metadata_keys':animation_keys,
