@@ -122,6 +122,16 @@ class NestedTests(unittest.TestCase):
                     'metadata':{oid:{'m_AtlasInitialElementID':d['element']} for oid,d in tl.objects.items()}}
         return NestedPainter(SimpleNamespace(timelines={10:a,20:b}),scope,(8,8)),a,b
 
+    def test_nested_manual_exclusion_is_scoped_to_parent(self):
+        from gardens.exclusions import Selection
+        painter,_,_=self.make_painter()
+        painter.selection=Selection(['7/4/5','7/3'])
+        first=painter.paint(10,path=(7,))
+        second=painter.paint(10,path=(8,))
+        self.assertEqual(first.getpixel((3,0)),(255,0,0,255))
+        self.assertEqual(second.getpixel((3,0)),(0,0,255,128))
+        self.assertEqual(len(painter.selection.selected()),2)
+
     def test_masks_alpha_and_grandchild_transform(self):
         painter,a,b=self.make_painter()
         result=painter.paint(10,(1,0,0,1,1,1),.5)
@@ -257,6 +267,21 @@ class RealRenderTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
+
+    def test_manual_snapshot_keeps_source_and_rechecks_removed_clue(self):
+        from gardens.exclusions import Selection
+        original=(self.out/'solution_objects.json').read_bytes()
+        clue=json.loads(original)[0]['object_id']
+        selection=Selection([str(clue)])
+        dest=self.out.parent/'custom'
+        with self.assertRaises(FileExistsError):
+            render_bundle(GIZA,self.data,self.out,selection=selection)
+        report=render_bundle(GIZA,self.data,dest,selection=selection)
+        self.assertEqual(report['status'],'incomplete')
+        self.assertFalse(report['item_manager_complete'])
+        self.assertEqual(report['manual_exclusions'][0]['id'],str(clue))
+        self.assertNotIn(clue,[r['object_id'] for r in json.loads((dest/'solution_objects.json').read_text())])
+        self.assertEqual((self.out/'solution_objects.json').read_bytes(),original)
 
     def test_real_three_outputs_and_visible_object_coverage(self):
         r=self.report

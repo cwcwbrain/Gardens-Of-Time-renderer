@@ -361,7 +361,7 @@ def mode_options(kind, manager_error=None):
     return {} if kind == 'ordinary' else {'experimental_mode': kind, 'manager_error': manager_error}
 
 
-def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode=None, manager_error=None, static_diagnostic=False):
+def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode=None, manager_error=None, static_diagnostic=False, selection=None):
     out = Path(output)
     if static_diagnostic:
         out = out / "static_diagnostic"
@@ -369,7 +369,10 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
         if experimental_mode not in ('FTD','STD','FTO'):
             raise RenderError('Unknown experimental mode')
         out = out / "experimental" / experimental_mode
-    out.mkdir(parents=True, exist_ok=True)
+    if selection is not None:
+        out.mkdir(parents=True, exist_ok=False)
+    else:
+        out.mkdir(parents=True, exist_ok=True)
     # Invalidate old final names before loading: corrupt inputs can fail early.
     for name in ('scene_empty.png','scene_complete.png','scene_solution.png'):
         (out/name).unlink(missing_ok=True)
@@ -455,10 +458,19 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     rowmap={r['object_id']:r for r in rows}
     for oid in items:
         if oid not in state: issues.append(f'Required hidden object {oid} is invisible at frame {frame}')
+    manual = set()
+    if selection is not None:
+        for oid,s,_,_ in drawables:
+            row = rowmap[oid]
+            if selection.record((oid,),row.get('label') or row['name'],s['depth'],row['kind']):
+                manual.add(oid)
+                row['status']='manually_excluded'
+                if oid in items:
+                    issues.append(f'Verified clue {oid} manually excluded')
     masks={}
     for oid,s,tile,element in drawables:
         if oid in tl.masks:
-            masks[oid]=warp_sprite(tile,element,s,size).getchannel('A')
+            masks[oid]=Image.new('L',size,255) if oid in manual else warp_sprite(tile,element,s,size).getchannel('A')
     mask_states={oid:s for oid,s,_,_ in drawables if oid in tl.masks}
     def resolve_mask(oid,stack=()):
         if oid in stack: raise RenderError('Mask relationship cycle')
@@ -469,6 +481,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     except RenderError as exc: issues.append(str(exc))
     from .nested import NestedPainter
     nested=NestedPainter(movie,resolve_scope,size)
+    nested.selection=selection
     def layer_for(entry):
         oid,s,tile,element=entry
         if tile is None:
@@ -513,6 +526,8 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     except (RenderError, KeyError):
         # The standard draw below records any layer errors.
         omitted = []
+    # Keep original pose and plate decisions independent of manual visibility.
+    ordered = [entry for entry in ordered if entry[0] not in manual]
     for entry in ordered:
         try: layer=layer_for(entry)
         except (RenderError,KeyError) as exc:
@@ -576,6 +591,9 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     if not highlights_differ: issues.append('Complete and solution images are identical')
     if experimental_mode:
         issues.append(f'{experimental_mode}: static GAF preview only. Mode-specific targets, interactions and solution are unverified.')
+    if selection is not None and selection.paths:
+        selection.selected()
+        issues.append('Manual object exclusions applied. Custom snapshot only.')
     issues=sorted(set(issues))
     valid=not issues
     destination=out if valid else out/'incomplete'
@@ -615,5 +633,8 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             'atlases':[{'id':i,'texture':n,'dimensions':list(im.size)} for i,(n,im) in textures.items()],
             'duplicate_backgrounds':duplicate_backgrounds,'coverage':coverage,'issues':issues,'files':files,
             'validation_scope':'Structural, metadata, coverage and visible-object checks; pixel parity with the game is not independently verified.'}
+    if selection is not None:
+        report['manual_exclusions']=selection.selected()
+        atomic_json(out/'object_list.json',list(selection.inventory.values()))
     atomic_json(out/'validation_report.json',report);atomic_json(out/'objects.json',rows);atomic_json(out/'solution_objects.json',sorted(markers,key=lambda x:x['object_id']))
     return report

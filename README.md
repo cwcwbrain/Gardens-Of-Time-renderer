@@ -887,3 +887,39 @@ viewport. At most eight unmasked leaf sprites are saved per failed snapshot.
 No isolated image can certify a clue or change a solution.
 
 See [the focused validation notes](docs/renderer-recovery.md).
+
+## Manually exclude scene objects
+
+Run from the renderer folder with the virtual environment active. Use the
+output directory containing your original scenes, bundles and item_managers
+folders. This command works offline and never changes the batch checkpoint.
+
+```bash
+python exclude_objects.py --output output --scene LochNess --list
+python exclude_objects.py --output output --scene LochNess --exclude 113 122 187 188
+```
+
+The first command lists the active objects in the selected snapshot with IDs,
+depths, types and names. The second removes the two gradients (113 and 122)
+and wave cells (187 and 188) for the reviewed Loch Ness variant at frame 29.
+Those IDs depend on the bundle and frame. List them again when either changes.
+Choose any subset or use other IDs. A path such as `7/4/5` selects a single
+nested instance. Selecting a parent hides its entire subtree. Excluding a
+mask releases the clipping applied by that mask. Inactive or unknown IDs
+are rejected. Objects baked into a single texture cannot be selected separately.
+
+Use `--variant ID` for an output with multiple variant folders and `--frame N`
+to select another encoded frame. If you only have the original source files,
+supply both `--bundle path/to/scene.bundle` and `--item-manager path/to/items.json`
+instead of relying on cached inputs. The original validation report supplies
+the frame and source hashes in cached mode. Explicit files use the renderer's
+normal frame selection unless overridden.
+
+Each edit gets a new output/manual/SCENE/edit-*/snapshot directory.
+The incomplete subfolder contains the three PNGs. object_list.json records
+the active inventory and validation_report.json records the excluded paths,
+source hashes, frame and validation issues. The command prints the PNG paths.
+Removing a clue also removes its pointer. All edits are custom previews with
+exit code 1 even if every clue remains visible. Invalid requests return 2.
+Manual selections are local to that invocation and never applied to updates
+or named exports.

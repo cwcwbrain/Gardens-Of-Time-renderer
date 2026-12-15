@@ -20,6 +20,7 @@ def cascade_color(parent,child):
 class NestedPainter:
     def __init__(self,movie,resolve_scope,size):
         self.movie,self.resolve_scope,self.size=movie,resolve_scope,size
+        self.selection=None
         self.instance_choices={}
         self.audit=[];self.scopes={};self.pose_choices={};self.pose_audit=[]
 
@@ -50,9 +51,18 @@ class NestedPainter:
                                'scope_source':scope.get('scope_source','serialized_unity'),
                                'equivalent_clip_instances':scope.get('equivalent_clip_instances',1),
                                'inherited_effects':list(effects)})
+        excluded = set()
+        if self.selection is not None:
+            for oid, placement in state.items():
+                kind = 'mask' if oid in timeline.masks else ('clip' if timeline.objects[oid]['type']==2 else 'sprite')
+                if self.selection.record(path+(oid,),timeline.names.get(oid,''),placement['depth'],kind):
+                    excluded.add(oid)
         mask_layers={}
         for oid in timeline.masks:
             if oid not in state:continue
+            if oid in excluded:
+                mask_layers[oid]=Image.new('L',self.size,255)
+                continue
             s=state[oid]
             if not supported(s['effects']):raise RenderError('Unsupported mask spatial effects')
             tile,element,_=sprite_for(scope,oid)
@@ -68,6 +78,7 @@ class NestedPainter:
         objects=[(oid,s) for oid,s in state.items() if oid not in timeline.masks]
         if len({s['depth'] for oid,s in objects})!=len(objects):raise RenderError('Ambiguous nested depth')
         for oid,s in sorted(objects,key=lambda pair:pair[1]['depth']):
+            if oid in excluded:continue
             definition=timeline.objects[oid];active_masks=list(masks)
             if not supported(s['effects']):raise RenderError(f'Unsupported nested spatial/timeline effect on object {oid}')
             if s['mask'] is not None:
