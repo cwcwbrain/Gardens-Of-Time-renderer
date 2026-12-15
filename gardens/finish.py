@@ -88,8 +88,8 @@ def finish_all(output,update_callable,cleanup_callable=None,plan_only=False):
                 if cleanup_callable is None:
                     from .cleanup import cleanup_incomplete
                     cleanup_callable=cleanup_incomplete
-                cleaned=cleanup_callable(out,delete=True)
-                cleanup_code=130 if cleaned['status']=='interrupted' else (0 if cleaned['status']=='completed' else 1)
+                cleaned=cleanup_callable(out,delete=False)
+                cleanup_code=130 if cleaned['status']=='interrupted' else (0 if cleaned['status'] in ('completed','planned') else 1)
                 steps[1].update(status=cleaned['status'],exit_code=cleanup_code,summary=cleaned.get('summary',{}))
             except KeyboardInterrupt:
                 cleanup_code=130;steps[1].update(status='interrupted',exit_code=130)

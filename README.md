@@ -170,8 +170,8 @@ py gardens_renderer.py --finish-all --output output
 This refreshes catalogue discovery, retries incomplete versions, resumes saved
 pending/running work, discovers new chapters/versions, writes official name
 matches, reviews passing nested snapshots with the general pose selector,
-organizes named exports by 100/10/individual chapters, then deletes only verified
-obsolete incomplete previews. The pose review replaces only images whose pixels
+organizes named exports by 100/10/individual chapters, then lists verified
+obsolete incomplete previews without deleting them. The pose review replaces only images whose pixels
 change; unchanged passing scenes and failed/blocked saved results are preserved.
 `pose_refresh_report.json` lists the actual changed scene IDs. Repeated reviews
 reuse cached analysis for unchanged sources. See the [release change list](docs/scene-changes.md).
@@ -200,7 +200,7 @@ may turn off. Keep the computer powered on and online; explicit sleep, shutdown
 or a laptop lid sleep policy can still stop processing. No permanent power
 settings are changed.
 
-Known incomplete results return exit code 1 but still allow naming and safe
+Known incomplete results return exit code 1 but still allow naming and dry-run
 cleanup. Fatal errors and interruptions skip cleanup. `finish_all_report.json`
 records both stages and their exit codes; the ordinary scene/name/cleanup reports
 remain available. `--plan-only` never deletes previews. Repeat the same command
@@ -557,7 +557,7 @@ actions, drop shadows, inner/knockout glow, custom Unity
 geometry or unresolved labels remain incomplete. Serialized Unity colour overrides remain unsupported.
 Victorian now passes the snapshot checks with 69 named objects and eight nested
 instances across its nine timelines. Its existing child poses remain unchanged
-under the general selector. FTD/STD/FTO rendering remains unimplemented. See
+under the general selector. FTD/STD/FTO static previews require `--experimental-modes`. See
 [nested pose selection](docs/nested-pose-selection.md) for scope and validation.
 
 ## Outputs and status
@@ -663,8 +663,8 @@ the default catalogue selection remains ambiguous. See the portable
 [experiment report](docs/validation/ordinary_sample_2026-11-03.json).
 
 Next: broaden scene validation, implement elapsed nested playback where needed,
-and resolve competing bundle versions before batch reconstruction. FTD follows
-ordinary scenes; STD, FTO and Crystal assets remain later work.
+and resolve competing bundle versions before batch reconstruction. See the experimental preview
+instructions below for FTD, STD and FTO. Crystal assets remain later work.
 
 ## Reproduce the small-sample experiment
 
@@ -814,3 +814,76 @@ prefix links, one active-prefab root selection, one explicitly clamped atlas edg
 and one numeric background-copy name. Missing labels and positions remain
 validation blockers. Use `--update --output output` after installing this build
 to retry incomplete versions while preserving previously passed renders.
+
+## Focused checks and experimental rendering
+
+```bash
+python gardens_renderer.py --scene ItalyWoodenCarriageInterior --render --output /workspace/work/carriage-check
+python gardens_renderer.py --scene EgyptTombInteriorFTD1 --scene MexicanHeroSTD --scene ch274LebanonClassicCarsMeetFTO --experimental-modes --render --output /workspace/work/modes-check
+python gardens_renderer.py --update --experimental-modes --test-limit 1 --output /workspace/work/demo
+```
+
+Use a separate output for individual checks to protect earlier images.
+Updates need an existing batch checkpoint. The limit bounds scene processing,
+not catalogue discovery or named export. Updates preserve passed variants and
+previous download failures. Use individual checks for previously failed modes.
+The flag also works with render_scene.py, batch tests and --finish-all.
+Static previews go under experimental/MODE/incomplete with a validation report
+one directory above. Mode-specific gameplay and solutions are unverified.
+Even structurally sound experimental previews return incomplete. Missing Item
+Managers leave explicit errors and no verified labels. A failed batch download
+remains failed. Unsupported bundles can still yield no image.
+
+The empty-view filter checks for a nearly opaque first numbered plate and
+multiple scattered plates after hidden items. This is a heuristic. Review
+empty_omitted_background_ids before adopting a new scene. It omitted 114 and
+147 for ItalyWoodenCarriageInterior, preserving the complete and solution
+hashes. FashionShowBackstage has a single frame with flipflop 105 and featherboa
+148 outside the 1280 by 758 stage. The reviewed Loch Ness bundle retains its
+original water layers and is marked incomplete for visible banding. Older
+checkpoint passes are not rewritten by these checks.
+
+The finish workflow now plans obsolete-preview cleanup without deleting
+anything. Explicit deletion is separate. The repository has incomplete-preview
+cleanup and chapter export migration, but no verified chapter-cleanup command.
+
+## Targeted renderer maintenance
+
+Run from the repository with the virtual environment active. The following
+checks use a previous output folder with its original checkpoint and caches.
+Stop other renderer processes that use that folder before maintenance.
+
+```bash
+python refresh_empty.py --scene ItalyWoodenCarriageInterior --output output
+python refresh_empty.py --scene ItalyWoodenCarriageInterior --output output --apply
+python gardens_renderer.py --export-named --output output
+python clean_incomplete.py --output output --chapter 1 --chapter 2 --dry-run
+```
+
+The first command plans an offline refresh of active passed variants for the
+exact scene ID. Repeat --scene for more IDs. The second stages the render,
+checks source hashes, immutable bindings and marker counts, and refuses to
+publish if the complete or solution image changes. It uses the pose refresh
+journal and checkpoint backup. Review the results before exporting names.
+Missing caches and failed validation leave the previous pass in place.
+
+Chapter selection uses the primary official chapter from scene_names.json.
+Only stale incomplete previews of verified passed variants qualify. Unknown
+chapters abort. A deletion requires explicit --delete on clean_incomplete.py.
+This does not delete a chapter, cached bundles, named images or checkpoints.
+
+For an individual bundle, a separate static diagnostic is available.
+
+```bash
+python render_scene.py --scene LochNess --bundle /path/to/original.bundle --static-diagnostic --output diagnostics
+```
+
+This view excludes changing unnamed flat sprites from a decoded root frame
+and records their IDs. It is always incomplete and uses a separate directory.
+For ordinary scenes with invisible targets, inspect isolated_targets in
+validation_report.json and target_*.png under incomplete. Transparent margins
+show the actual offstage placement. The stage_box field marks the original
+viewport. At most eight unmasked leaf sprites are saved per failed snapshot.
+No isolated image can certify a clue or change a solution.
+
+See [the focused validation notes](docs/renderer-recovery.md).

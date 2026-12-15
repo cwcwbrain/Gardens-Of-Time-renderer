@@ -293,4 +293,22 @@ class CleanupIncompleteTests(unittest.TestCase):
         self.assertTrue(all(not path.exists() for path in stale));self.assert_originals(original)
 
 
+    def test_chapter_filter_uses_official_metadata_and_keeps_other_previews(self):
+        from gardens.cleanup import cleanup_incomplete
+        selected=self.stage('PassedOnly','passed')
+        kept=self.stage('PartialScene','good')
+        with self.assertRaises(OSError):
+            cleanup_incomplete(self.out,chapters=[1])
+        (self.out/'scene_names.json').write_text(json.dumps({'status':'available','mappings':{
+            sid:{'scene_id':sid,'chapter_number':n} for n,sid in enumerate(['PassedOnly','PartialScene'],1)}}))
+        with self.assertRaises(ValueError):
+            cleanup_incomplete(self.out,chapters=[3])
+        plan=cleanup_incomplete(self.out,chapters=[1])
+        self.assertEqual(plan['summary']['candidate_files'],3)
+        self.assertTrue(all(p.exists() for p in selected+kept))
+        cleanup_incomplete(self.out,chapters=[1],delete=True)
+        self.assertTrue(all(p.exists() for p in kept))
+        self.assertFalse(any(p.exists() for p in selected))
+
+
 if __name__=='__main__':unittest.main()

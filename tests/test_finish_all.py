@@ -27,7 +27,7 @@ class FinishAllTests(unittest.TestCase):
     def test_complete_update_then_cleanup_reports_success(self):
         code,report,update,cleanup=self.invoke()
         self.assertEqual(code,0);self.assertEqual(report['status'],'completed')
-        update.assert_called_once_with();cleanup.assert_called_once_with(self.out.resolve(),delete=True)
+        update.assert_called_once_with();cleanup.assert_called_once_with(self.out.resolve(),delete=False)
         self.assertEqual([step['name'] for step in report['steps']],['update','cleanup'])
 
     def test_expected_incomplete_update_still_runs_cleanup_and_reports_partial(self):
@@ -71,8 +71,8 @@ class FinishAllTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             code=finish_all(self.out,lambda:1)
         report=json.loads((self.out/'finish_all_report.json').read_text())
-        self.assertEqual(code,1);self.assertEqual(report['steps'][1]['summary']['deleted_files'],3)
-        self.assertTrue(all(not path.exists() for path in stale))
+        self.assertEqual(code,1);self.assertEqual(report['steps'][1]['summary']['deleted_files'],0)
+        self.assertTrue(all(path.exists() for path in stale))
         self.fixture.assert_files(kept);self.fixture.assert_originals(original)
         with contextlib.redirect_stdout(io.StringIO()):finish_all(self.out,lambda:1)
         self.fixture.assert_files(kept);self.fixture.assert_originals(original)

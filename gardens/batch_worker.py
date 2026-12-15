@@ -12,7 +12,7 @@ from .scenes import Scene,scene_kind
 
 def test_job(job):
     from .render import render_bundle
-    from render_scene import load_item_manager
+    from render_scene import manager_for_preview
     scene=Scene(**job['scene']);candidate=job['candidate'];out=Path(job['output'])
     client=Downloader(job['timeout'],job['retries'])
     result={'status':'failed','issues':[],'files':[],'artifacts':{},'stage':'download','bundle_count':0}
@@ -49,17 +49,20 @@ def test_job(job):
             keep(dest);paths[url]=dest
         result['bundle_count']=len(paths);result['stage']='item_manager'
         manager_root=cached_root('item_managers',scene.item_manager_url,'.json')
-        manager=load_item_manager(scene,manager_root or out,client,job['offline'] or manager_root is not None)
-        manager_path=(manager_root or out)/'item_managers'/cache_name(scene.item_manager_url,'.json');keep(manager_path)
-        result['stage']='render'
         kind=scene_kind(scene.scene_id)
         if kind=='ordinary' and str(job.get('primary_default_mode'))=='8':kind='STD'
-        if kind!='ordinary':
+        manager,error=manager_for_preview(scene,manager_root or out,client,job['offline'] or manager_root is not None,
+                                          kind!='ordinary' and job.get('experimental_modes'))
+        if not error:
+            keep((manager_root or out)/'item_managers'/cache_name(scene.item_manager_url,'.json'))
+        result['stage']='render'
+        if kind!='ordinary' and not job.get('experimental_modes'):
             result.update(status='incomplete',issues=[f'{kind} rendering is not implemented; assets and Item Manager checked'])
         elif len(paths)!=1:
             result.update(status='incomplete',issues=['Multi-bundle scene assembly is not certified; assets and Item Manager checked'])
         else:
-            report=render_bundle(next(iter(paths.values())),manager,Path(job['destination']),job['frame'])
+            from .render import mode_options
+            report=render_bundle(next(iter(paths.values())),manager,Path(job['destination']),job['frame'], **mode_options(kind,error))
             result.update(status='passed' if report['status']=='validated_snapshot' else 'incomplete',
                           issues=report['issues'],files=report['files'],
                           hidden_objects=report['identified_hidden_objects'],named_pointers=report['named_pointers'],
@@ -67,6 +70,8 @@ def test_job(job):
                           total_named_pointers=report.get('total_named_pointers',report['named_pointers']),
                           solution_layout=report.get('solution_layout'),annotation_issues=report.get('annotation_issues',[]),
                           warnings=report.get('warnings',[]),item_manager_complete=report.get('item_manager_complete'))
+            if error:
+                result['status']='failed'
             # Pass reuse requires unchanged inputs, images, and validation/label metadata.
             if result['status']=='passed':
                 for file in report['files']:keep(file)

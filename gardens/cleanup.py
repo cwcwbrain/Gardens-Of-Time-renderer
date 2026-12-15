@@ -110,7 +110,29 @@ def _delete_entry(db,initial_version,entry,plan):
         if db.in_transaction:db.execute('ROLLBACK')
 
 
-def cleanup_incomplete(output,delete=False):
+def _chapter_scope(out, chapters):
+    if chapters is None:
+        return None, None
+    if not chapters or any(type(n) is not int or n <= 0 for n in chapters):
+        raise ValueError('Provide positive chapter numbers')
+    path = _plain(out/'scene_names.json')
+    data = path.read_bytes()
+    import hashlib
+    document = json.loads(data)
+    if document.get('status') != 'available' or not isinstance(document.get('mappings'),dict):
+        raise ValueError('Missing official scene mappings. Run --match-names first.')
+    selected = {}
+    for sid, mapping in document['mappings'].items():
+        if mapping.get('scene_id') != sid or type(mapping.get('chapter_number')) is not int:
+            raise ValueError('Invalid official chapter mapping')
+        if mapping['chapter_number'] in chapters:
+            selected[sid] = mapping['chapter_number']
+    if set(chapters) != set(selected.values()):
+        raise ValueError('Requested chapter has no official name mappings')
+    return selected, hashlib.sha256(data).hexdigest()
+
+
+def cleanup_incomplete(output,delete=False,chapters=None):
     """Scan by default; --delete removes only allowlisted obsolete preview files.
 
     Stop other rendering commands before using this utility. No saved scene/job
@@ -118,6 +140,7 @@ def cleanup_incomplete(output,delete=False):
     proof; an interrupted run can repeat the same command for remaining files.
     """
     out=_plain(output);checkpoint=_plain(require_checkpoint(out,writable=False))
+    selected, names_hash = _chapter_scope(out,chapters)
     report_path=_plain(out/REPORT);_plain(report_path.with_name(REPORT+'.tmp'))
     db=None
     try:
@@ -151,11 +174,15 @@ def cleanup_incomplete(output,delete=False):
         if report_path in protected or report_path.with_name(REPORT+'.tmp') in protected:
             raise ValueError('Cleanup report path overlaps a saved artifact')
         passed=[plan for plan in decoded if plan['row']['active'] and plan['row']['status']=='passed']
+        if selected is not None:
+            passed = [plan for plan in passed if plan['row']['scene_id'] in selected]
         summary={'passed_variants':len(passed),'eligible_variants':0,'candidate_files':0,'candidate_bytes':0,
                  'deleted_files':0,'deleted_bytes':0,'skipped_variants':0,'retained_files':0}
         report={'schema':1,'status':'planned','delete':bool(delete),'output':str(out),
                 'report_path':str(report_path),'summary':summary,'entries':[],
                 'scope':'Only canonical preview PNGs and matching renderer .tmp files directly inside a verified passed version/incomplete folder.'}
+        if selected is not None:
+            report.update(chapters=sorted(set(chapters)),scene_names_sha256=names_hash)
         plans=[]
         print(f'Checking {len(passed)} passed versions for obsolete incomplete previews...',flush=True)
         for number,plan in enumerate(passed,1):
@@ -163,6 +190,8 @@ def cleanup_incomplete(output,delete=False):
             if not preview.exists() and not preview.is_symlink():continue
             entry={'scene_id':row['scene_id'],'variant_id':row['variant_id'],'destination':str(destination),
                    'incomplete_directory':str(preview),'status':'skipped','files':[],'retained':[],'issues':[]}
+            if selected is not None:
+                entry['chapter_number'] = selected[row['scene_id']]
             report['entries'].append(entry)
             try:
                 preview=_plain(preview)
@@ -203,7 +232,10 @@ def cleanup_incomplete(output,delete=False):
             report['status']='completed'
             try:
                 for index,plan in enumerate(plans):
-                    try:_delete_entry(db,initial_version,plan['entry'],plan)
+                    try:
+                        if names_hash and sha256(_plain(out/'scene_names.json')) != names_hash:
+                            raise CheckpointChanged('Chapter mapping changed during cleanup')
+                        _delete_entry(db,initial_version,plan['entry'],plan)
                     except CheckpointChanged as exc:
                         for pending in plans[index:]:
                             pending['entry']['status']='skipped';pending['entry']['issues'].append(str(exc))

@@ -177,7 +177,7 @@ def _changed_images(stage,destination):
     return changed
 
 
-def refresh_poses(output,timeout=300,plan_only=False,renderer=None):
+def refresh_poses(output,timeout=300,plan_only=False,renderer=None,empty_scenes=None):
     """Audit passed nested scenes; publish only snapshots whose pixels change.
 
     Source-scene identities are never special-cased. Unchanged analysis is cached
@@ -201,6 +201,15 @@ def refresh_poses(output,timeout=300,plan_only=False,renderer=None):
         rows=list(db.execute("SELECT * FROM jobs WHERE active=1 AND status='passed' ORDER BY ordinal,variant_id"))
         report['summary']['passed_variants']=len(rows)
         owners=_artifact_owners(out,rows)
+        if empty_scenes is not None:
+            wanted = set(empty_scenes)
+            missing = wanted - {row['scene_id'] for row in rows}
+            if not wanted or missing:
+                raise ValueError('Specify active passed scene IDs. Missing: '+', '.join(sorted(missing)))
+            rows = [row for row in rows if row['scene_id'] in wanted]
+            report['empty_only'] = sorted(wanted)
+            report['summary']['passed_variants'] = len(rows)
+            report['limitations'] = ['Only empty images of the requested scenes may change.']
         for row in rows:
             stage=None;entry={'scene_id':row['scene_id'],'variant_id':row['variant_id'],'issues':[]}
             report['results'].append(entry)
@@ -214,12 +223,12 @@ def refresh_poses(output,timeout=300,plan_only=False,renderer=None):
                 old_report=_read(validation_path)
                 if (result.get('status')!='passed' or result.get('issues') or old_report.get('status')!='validated_snapshot' or old_report.get('issues')):
                     raise ValueError('Existing validation metadata is not a passed reconstruction')
-                if not old_report.get('nested_snapshot_instances'):
+                if empty_scenes is None and not old_report.get('nested_snapshot_instances'):
                     entry['status']='non_nested';report['summary']['non_nested_variants']+=1;continue
-                report['summary']['nested_variants']+=1
+                if old_report.get('nested_snapshot_instances'):report['summary']['nested_variants']+=1
                 _source_images(out,row);_outputs_proof(out,destination,result)
                 cached=checked.get(_cache_key(row),{})
-                if (old_report.get('pose_selection_version')==POSE_SELECTION_VERSION or
+                if empty_scenes is None and (old_report.get('pose_selection_version')==POSE_SELECTION_VERSION or
                         (isinstance(cached,dict) and cached.get('validation_report_sha256')==digest and
                          cached.get('pose_selection_version')==POSE_SELECTION_VERSION and
                          cached.get('decision') in ('checked_unchanged','refreshed','already_current'))):
@@ -243,6 +252,8 @@ def refresh_poses(output,timeout=300,plan_only=False,renderer=None):
                 fresh=renderer(bundle,manager,stage,frame=frame) if renderer else _render(bundle,manager_path,stage,frame,timeout)
                 _fresh_proof(stage,fresh,old_report,old_bindings)
                 changed_images=_changed_images(stage,destination)
+                if empty_scenes is not None and set(changed_images)-{'scene_empty.png'}:
+                    raise ValueError('Complete or solution pixels changed. Empty-only refresh declined.')
                 _proof(out,result['artifacts'])
                 if not changed_images:
                     entry['status']='checked_unchanged';report['summary']['unchanged_variants']+=1

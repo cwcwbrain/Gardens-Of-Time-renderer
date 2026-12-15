@@ -20,6 +20,7 @@ def cascade_color(parent,child):
 class NestedPainter:
     def __init__(self,movie,resolve_scope,size):
         self.movie,self.resolve_scope,self.size=movie,resolve_scope,size
+        self.instance_choices={}
         self.audit=[];self.scopes={};self.pose_choices={};self.pose_audit=[]
 
     def paint(self,tid,matrix=(1,0,0,1,0,0),alpha=1,masks=(),path=(),stack=(),color=None,effects=()):
@@ -29,7 +30,9 @@ class NestedPainter:
         if tid not in self.movie.timelines:raise RenderError(f'Missing timeline {tid}')
         if tid not in self.scopes:self.scopes[tid]=self.resolve_scope(tid)
         scope=self.scopes[tid];timeline=scope['timeline']
-        if masks or effects or alpha!=1 or color not in (None,(0,1,0,1,0,1,0)):
+        if path in self.instance_choices:
+            choice=self.instance_choices[path]
+        elif masks or effects or alpha!=1 or color not in (None,(0,1,0,1,0,1,0)):
             choice={'frame':1,'reason':'inherited compositing requires the initial pose'}
         else:
             if tid not in self.pose_choices:

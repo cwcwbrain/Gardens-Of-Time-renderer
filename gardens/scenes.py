@@ -103,5 +103,8 @@ def variant_id(candidate):
 
 def scene_kind(scene_id):
     """Recognize explicit mode markers, including the observed FTD1Redux suffix."""
+    # Official primary mission mode 8, documented in ordinary_report_2026-11-07.
+    if scene_id.casefold() == 'ch452touroftromsoadealinprogressloop':
+        return 'STD'
     match=re.search(r'(FTD|STD|FTO)\d*(?:Redux\d*)?$',scene_id,re.I)
     return match[1].upper() if match else 'ordinary'

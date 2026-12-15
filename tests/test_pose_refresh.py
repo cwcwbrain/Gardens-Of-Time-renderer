@@ -94,7 +94,7 @@ class PoseRefreshTests(unittest.TestCase):
         stage=Path(stage);self.assertNotEqual(stage,self.dest);files=[]
         for name,color in [('scene_empty.png','green'),('scene_complete.png','cyan'),('scene_solution.png','orange')]:
             path=stage/name;files.append(str(path))
-            if self.render_mode=='unchanged' or (self.render_mode=='solution_only' and name!='scene_solution.png'):
+            if (self.render_mode=='empty_only' and name!='scene_empty.png') or self.render_mode=='unchanged' or (self.render_mode=='solution_only' and name!='scene_solution.png'):
                 shutil.copyfile(self.dest/name,path)
             elif self.render_mode=='encoding_only':
                 metadata=PngImagePlugin.PngInfo();metadata.add_text('test','same pixels, different encoding')
@@ -110,6 +110,20 @@ class PoseRefreshTests(unittest.TestCase):
     def refresh(self,renderer=None,**kwargs):
         with contextlib.redirect_stdout(io.StringIO()),patch('gardens.download.Downloader.fetch',side_effect=AssertionError('pose refresh must not download')):
             return refresh_poses(self.out,renderer=renderer or self.render,**kwargs)
+
+    def test_empty_only_preserves_other_views_and_limits_scope(self):
+        before = self.rows()
+        refused = self.refresh(empty_scenes=['AnimatedScene'])
+        self.assertEqual(refused['status'],'partial')
+        self.assertEqual(self.rows(),before)
+        self.render_mode='empty_only'
+        report=self.refresh(empty_scenes=['AnimatedScene'])
+        self.assertEqual(report['changed_scene_ids'],['AnimatedScene'])
+        self.assertEqual(report['results'][0]['changed_images'],['scene_empty.png'])
+        self.assertEqual(self.rows()['BackgroundScene'],before['BackgroundScene'])
+        self.assertEqual(self.refresh(empty_scenes=['BackgroundScene'],plan_only=True)['summary']['planned_variants'],1)
+        with self.assertRaises(ValueError):
+            self.refresh(empty_scenes=['Missing'])
 
     def test_changed_snapshots_publish_only_changed_artifacts_and_preserve_other_rows(self):
         before=self.rows();files=self.snapshot();old=json.loads(before['AnimatedScene']['result'])

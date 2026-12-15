@@ -90,6 +90,7 @@ class Ledger:
                 definition={'scene':asdict(scene),'candidate':candidate,'destination':str(destination),
                             'output':str(Path(args.output).resolve()),'frame':args.frame,
                             'offline':args.offline,'timeout':args.timeout,'retries':args.retries}
+                definition['experimental_modes']=getattr(args,'experimental_modes',False)
                 fp=fingerprint({'identity':identity,'definition':definition,'test_timeout':args.test_timeout})
                 definition['fingerprint']=fp
                 prior=self.db.execute('SELECT * FROM jobs WHERE scene_id=? AND variant_id=?',(sid,vid)).fetchone()
@@ -241,6 +242,7 @@ def retry_incomplete(args,runner=None,update_metadata=None):
                 raise ValueError(f"Saved destination for {row['scene_id']} overlaps preserved outputs; no scenes were changed")
             definition.update(output=str(out),offline=args.offline,timeout=args.timeout,retries=args.retries)
             if args.frame is not None:definition['frame']=args.frame
+            definition['experimental_modes']=getattr(args,'experimental_modes',False)
             fp=fingerprint({'identity':identity,'definition':definition,'test_timeout':args.test_timeout})
             definition['fingerprint']=fp;jobs.append((row,definition))
         label='incomplete/pending/running' if include_pending else 'saved incomplete'

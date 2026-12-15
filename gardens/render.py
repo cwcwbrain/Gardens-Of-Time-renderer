@@ -349,8 +349,27 @@ def sprite_for(scope,oid):
 
 
 
-def render_bundle(bundle, item_manager, output, frame=None):
-    out = Path(output); out.mkdir(parents=True, exist_ok=True)
+# Confirmed visual failures that structural validation cannot identify.
+# See docs/validation/loch_ness_water_layers.json. Keep the artwork intact.
+VISUAL_FAILURES = {
+    '44115f84edc343bb3b1ef29ae589945fba943ce511d5933206f9cd9555c29fcf':
+        'Loch Ness: unresolved pale rectangle and bands in the encoded water layers'
+}
+
+
+def mode_options(kind, manager_error=None):
+    return {} if kind == 'ordinary' else {'experimental_mode': kind, 'manager_error': manager_error}
+
+
+def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode=None, manager_error=None, static_diagnostic=False):
+    out = Path(output)
+    if static_diagnostic:
+        out = out / "static_diagnostic"
+    if experimental_mode:
+        if experimental_mode not in ('FTD','STD','FTO'):
+            raise RenderError('Unknown experimental mode')
+        out = out / "experimental" / experimental_mode
+    out.mkdir(parents=True, exist_ok=True)
     # Invalidate old final names before loading: corrupt inputs can fail early.
     for name in ('scene_empty.png','scene_complete.png','scene_solution.png'):
         (out/name).unlink(missing_ok=True)
@@ -362,8 +381,14 @@ def render_bundle(bundle, item_manager, output, frame=None):
     from .item_aliases import reviewed_item_bindings
     bundle_digest=sha256(bundle)
     manager_digest=hashlib.sha256(json.dumps(item_manager,sort_keys=True).encode()).hexdigest()
-    items, animation_keys, issues = parse_items(item_manager, tl.names,reviewed_item_bindings(bundle_digest,manager_digest))
+    if experimental_mode and manager_error:
+        manager_digest = None
+        items, animation_keys, issues = {}, [], [manager_error]
+    else:
+        items, animation_keys, issues = parse_items(item_manager, tl.names,reviewed_item_bindings(bundle_digest,manager_digest))
     item_binding_issues=list(issues)
+    if bundle_digest in VISUAL_FAILURES:
+        issues.append(VISUAL_FAILURES[bundle_digest])
     if movie.unsupported: issues.append(f'Unsupported GAF tags: {movie.unsupported}')
     if set(tl.objects)!=set(metadata): issues.append('Unity/GAF root object sets differ')
     unresolved_names={oid:name for oid,name in tl.names.items()
@@ -472,6 +497,22 @@ def render_bundle(bundle, item_manager, output, frame=None):
     # The GAF stage explicitly supplies its clear color; retain it under
     # antialiased texture-edge pixels rather than inventing an opaque fill.
     empty=Image.new('RGBA',size,(r,g,b,a)); complete=Image.new('RGBA',size,(r,g,b,a))
+    from .backgrounds import loose_plates, full_base
+    from .reveal import choose_covers
+    diagnostic_ids = []
+    if static_diagnostic:
+        from .reveal import moving_unnamed
+        diagnostic_ids = moving_unnamed(tl,state,items)
+        ordered = [entry for entry in ordered if entry[0] not in diagnostic_ids]
+        for oid in diagnostic_ids:
+            rowmap[oid]['status']='omitted_in_diagnostic'
+        issues.append('Diagnostic only: moving unnamed sprite tracks excluded. Original animation remains unverified.')
+    choose_covers(nested, tl, ordered, items, layer_for)
+    try:
+        omitted = loose_plates(ordered, tl.names, items, layer_for)
+    except (RenderError, KeyError):
+        # The standard draw below records any layer errors.
+        omitted = []
     for entry in ordered:
         try: layer=layer_for(entry)
         except (RenderError,KeyError) as exc:
@@ -479,9 +520,14 @@ def render_bundle(bundle, item_manager, output, frame=None):
         complete=Image.alpha_composite(complete,layer)
         # Both verified clues and unverified named objects
         # belong in the complete/solution views, not in the empty background.
-        if entry[0] not in items and entry[0] not in unresolved_names:
+        if entry[0] not in items and entry[0] not in unresolved_names and entry[0] not in omitted:
             empty=Image.alpha_composite(empty,layer)
-    if not background_signatures: issues.append('No named background placement was found')
+    base_id = None
+    if not background_signatures:
+        if ordered and ordered[0][0] not in items and full_base(ordered[0],tl.names,size):
+            base_id = ordered[0][0]
+        else:
+            issues.append('No named background placement was found')
     transmittance=Image.new('L',size,255); highlights=Image.new('L',size)
     markers=[];used_anchors=[]
     for entry in reversed(ordered):
@@ -528,6 +574,8 @@ def render_bundle(bundle, item_manager, output, frame=None):
         if extrema[0]!=255: issues.append(f'{name} stage contains uncovered or translucent pixels')
     if ImageChops.difference(empty,complete).convert('RGB').getbbox() is None: issues.append('Empty and complete images are identical')
     if not highlights_differ: issues.append('Complete and solution images are identical')
+    if experimental_mode:
+        issues.append(f'{experimental_mode}: static GAF preview only. Mode-specific targets, interactions and solution are unverified.')
     issues=sorted(set(issues))
     valid=not issues
     destination=out if valid else out/'incomplete'
@@ -535,8 +583,11 @@ def render_bundle(bundle, item_manager, output, frame=None):
     files=[]
     for name,image in [('scene_empty.png',empty),('scene_complete.png',complete),('scene_solution.png',solution)]:
         path=destination/name;tmp=path.with_suffix('.tmp');image.save(tmp,format='PNG');tmp.replace(path);files.append(str(path))
+    from .reveal import target_evidence
+    evidence = target_evidence(ordered,rowmap,size,destination) if not valid and not experimental_mode else []
     from .nested_pose import POSE_SELECTION_VERSION
-    report={'status':'validated_snapshot' if valid else 'incomplete','scene_dimensions':list(size),
+    report={'isolated_targets':evidence,'diagnostic_omissions':diagnostic_ids,
+            'experimental_mode':experimental_mode,'status':'validated_snapshot' if valid else 'incomplete','scene_dimensions':list(size),
             'solution_dimensions':list(solution.size),'solution_scene_box':solution_scene_box,'named_pointers':len(markers),'nested_snapshot_instances':nested.audit,
             'unverified_named_pointers':0,'total_named_pointers':len(markers),
             'visible_unverified_object_ids':sorted(oid for oid in unresolved_names if rowmap.get(oid,{}).get('visible_pixels',0)>0),
@@ -556,7 +607,8 @@ def render_bundle(bundle, item_manager, output, frame=None):
             'findable_item_manager_entries':len(item_manager)-len(animation_keys),
             'matched_item_manager_entries':len({item['manager_key'] for item in items.values()}),
             'empty_excluded_object_ids':sorted(set(items)|set(unresolved_names)),
-            'empty_policy':'Omit verified Item Manager clues and unverified named objects; retain background and other scene decoration',
+            'unnamed_native_base_id':base_id,'empty_omitted_background_ids':omitted,
+            'empty_policy':'Omit clues, unverified named objects and scattered prop plates over a full base',
             'unresolved_named_objects':unresolved_names,'extra_named_objects':unresolved_names,
             'target_scope':'Every findable Item Manager entry must be matched and visible; extra named visuals are unmarked, nonblocking warnings',
             'inactive_at_snapshot':inactive,'excluded_gameplay_objects':excluded,'animation_metadata_keys':animation_keys,

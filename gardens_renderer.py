@@ -105,7 +105,7 @@ def main(argv=None):
     select.add_argument('--test-all', action='store_true', help='Test every scene/version with isolated workers and resumable reports')
     select.add_argument('--retry-incomplete', action='store_true', help='Retry only incomplete versions from the existing output checkpoint; preserve all other results')
     select.add_argument('--update', action='store_true', help='Discover new chapters/versions and retry incomplete ones while preserving prior passing outputs')
-    select.add_argument('--finish-all', action='store_true', help='Update/resume, match official names, organize exports and delete verified obsolete previews; keep Windows awake during the run')
+    select.add_argument('--finish-all', action='store_true', help='Update/resume, match official names, organize exports and list obsolete previews without deleting them; keep Windows awake during the run')
     select.add_argument('--export-named', action='store_true', help='Export passing images with official chapter-list names, without rendering scenes')
     select.add_argument('--match-names', action='store_true', help='Match every roster scene to official in-game titles; write a CSV without rendering or copying images')
     select.add_argument('--relocate-output', action='store_true', help='Rebase a copied output checkpoint to this folder after moving computers; verify existing artifacts first')
@@ -129,6 +129,7 @@ def main(argv=None):
     p.add_argument('--timeout', type=float, default=30)
     p.add_argument('--retries', type=int, default=2)
     p.add_argument('--property', action='append', default=[], metavar='NAME=VALUE', help='Verified Unity runtime property; never guessed')
+    p.add_argument('--experimental-modes', action='store_true', help='Attempt static FTD/STD/FTO previews, always marked incomplete')
     args = p.parse_args(arguments)
     if args.find_scene is not None:
         if (args.render or args.index_only or args.plan_only or args.retry_failed or args.include_pending or
@@ -362,15 +363,16 @@ def main(argv=None):
             variant['download_status']='verified' if success else 'failed'
             if args.render and success:
                 try:
-                    from gardens.render import render_bundle
-                    from render_scene import load_item_manager
+                    from gardens.render import render_bundle, mode_options
+                    from render_scene import manager_for_preview
                     if not re.fullmatch(r'[A-Za-z0-9_-]+',row['scene_id']):raise ValueError('Unsafe scene output identifier')
-                    if scene_kind(row['scene_id'])!='ordinary':raise ValueError('FTD/STD/FTO rendering is not implemented')
+                    kind=scene_kind(row['scene_id'])
+                    if kind!='ordinary' and not args.experimental_modes:raise ValueError('FTD/STD/FTO rendering is not implemented')
                     bundle_urls=sorted({b['url'] for b in bundles})
                     if len(bundle_urls)!=1:raise ValueError('Multi-bundle scene assembly is not certified yet')
                     scene=next(s for s in scenes if s.scene_id==row['scene_id'])
-                    manager=load_item_manager(scene,out,client,args.offline)
-                    report=render_bundle(Path(downloads[bundle_urls[0]]['path']),manager,destination,args.frame)
+                    manager,error=manager_for_preview(scene,out,client,args.offline,kind!='ordinary')
+                    report=render_bundle(Path(downloads[bundle_urls[0]]['path']),manager,destination,args.frame, **mode_options(kind,error))
                     variant.update(render_status=report['status'],render_issues=report['issues'],files=report['files'])
                     if report['status']=='validated_snapshot':
                         atomic_json(destination/'scene_images_receipt.json',
