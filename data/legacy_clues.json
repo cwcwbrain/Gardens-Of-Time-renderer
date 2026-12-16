@@ -1,0 +1,182 @@
+{
+  "CruiseBegins": {
+    "variant": "49214b787240039b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/cruisebegins_assets_all_0702e8bfc92b3d9f8ba5601ba3d643ec.bundle",
+    "bundle_sha256": "b16257b9977f5b29119b1633436af29c97f4cf0ae8b65d69001246017afc7118",
+    "swf_sha256": "e9ae86f11b3360cb25b7ffc330be7c85d590b6caba1f24358802c9a8d8b17445",
+    "manager_sha256": "139272951de3f8e5023816e1b82a858ec799fb869bab85a1dc1a4a6db14a60ce",
+    "sprites": [
+      {
+        "name": "noose",
+        "sprite": 81,
+        "position": [
+          857.0,
+          289.0
+        ],
+        "before": "spade",
+        "after": "sunglass",
+        "tag": "2620350051002085e82d286e6f6f73650000",
+        "initially_hidden": true,
+        "bitmap_offset": 239966,
+        "bitmap_length": 2436,
+        "size": [
+          32,
+          123
+        ]
+      }
+    ]
+  },
+  "IslandSafari": {
+    "variant": "2ccfd44214742ab8",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/islandsafari_assets_all_ab4157c80f97f7f111a5ddb780e6db35.bundle",
+    "bundle_sha256": "3ca346b00ed12a9147097a4565548245da806eb20cb578424206789c9c37658d",
+    "swf_sha256": "ae32d4e46d3031bd74fa9d7b7fcf9fab85c94d072629873092101dbb4eb366d8",
+    "manager_sha256": "5a41b65975a65c9891e14e805edc58cf7b0500848bae82eb30bd3fd2f38a150a",
+    "sprites": [
+      {
+        "name": "beehive",
+        "sprite": 165,
+        "position": [
+          1129.8,
+          -6.8
+        ],
+        "before": "helmet",
+        "after": "butterfly",
+        "tag": "26206d00a50020b089fef0626565686976650000",
+        "initially_hidden": true,
+        "bitmap_offset": 661284,
+        "bitmap_length": 3655,
+        "size": [
+          79,
+          89
+        ]
+      }
+    ]
+  },
+  "PikePlaceMarket": {
+    "variant": "ebd81d4260a55a35",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/pikeplacemarket_assets_all_cf941516858ab0382e823f3fc22a5a14.bundle",
+    "bundle_sha256": "a1c108b3da04057b1ac78bd1337c58008c8a05b59e23074e0d7e853db12dc9d8",
+    "swf_sha256": "93ab24695c2e590188b822fff4ffea9bd469acb07494a24cf34ca84559d62b10",
+    "manager_sha256": "1a22aa51e3b1a87a37d8694fdfc2003715ecd030fe20309946bbe361ab308c74",
+    "sprites": [
+      {
+        "name": "fruitneonsign",
+        "sprite": 30,
+        "position": [
+          953.0,
+          172.0
+        ],
+        "before": "windowsacunit",
+        "after": "vansymbol",
+        "tag": "262013001e002094e81ae066727569746e656f6e7369676e0000",
+        "initially_hidden": true,
+        "bitmap_offset": 274261,
+        "bitmap_length": 3890,
+        "size": [
+          80,
+          113
+        ]
+      }
+    ]
+  },
+  "SkagitValleyTulips": {
+    "variant": "cbaa378f0b32f35b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/skagitvalleytulips_assets_all_4da7d585dd76961164eb06e9f22782c6.bundle",
+    "bundle_sha256": "458a66df7f33fd41db2abec6fde3b331943c63e7c6f1eef7038bf786789b70fc",
+    "swf_sha256": "c5f564a4bd667a56875e47b9d64465f59a9ca3fef33ff6d0d8c1f5577e22a03c",
+    "manager_sha256": "120c794b8e7611736466e89b915b58ae68eb282ad4b3b549507fc99285920bae",
+    "sprites": [
+      {
+        "name": "snowarch",
+        "sprite": 9,
+        "position": [
+          1108.0,
+          32.0
+        ],
+        "before": "dog",
+        "after": "sollarplate",
+        "tag": "26200500090020ad200500736e6f77617263680000",
+        "initially_hidden": true,
+        "bitmap_offset": 337000,
+        "bitmap_length": 3860,
+        "size": [
+          78,
+          76
+        ]
+      },
+      {
+        "name": "reindeer",
+        "sprite": 54,
+        "position": [
+          1092.0,
+          286.0
+        ],
+        "before": "sunglass",
+        "after": "cow",
+        "tag": "26202300360020aaa02cb07265696e646565720000",
+        "initially_hidden": true,
+        "bitmap_offset": 423916,
+        "bitmap_length": 4096,
+        "size": [
+          85,
+          85
+        ]
+      }
+    ]
+  },
+  "MachuPicchuLlamas": {
+    "variant": "365170f2e292cc87",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/machupicchullamas_assets_all_933a7c3807bbbefcfe65f619216c1e8f.bundle",
+    "bundle_sha256": "68354e3d9aa7103c131674314700fe3796d491e0987ca94934751cae03588cf6",
+    "swf_sha256": "ff02b1fa7dbc02776f8ab789fe8d326d6fd03e5a1e32205beaa3a4ca1df645a7",
+    "manager_sha256": "4c338aaa8f73f8af85764506d9f6798f3343a1540c44a60cbc0a1b3a7ded7d73",
+    "sprites": [
+      {
+        "name": "sack",
+        "sprite": 114,
+        "position": [
+          704.0,
+          432.0
+        ],
+        "before": "whitedaisy",
+        "after": "biplane",
+        "tag": "26204b0072001edc010e007361636b0000",
+        "initially_hidden": true,
+        "bitmap_offset": 417356,
+        "bitmap_length": 6737,
+        "size": [
+          116,
+          134
+        ]
+      }
+    ]
+  },
+  "ch485TheHeadlessHorsemansVisitEerieSurroundings": {
+    "variant": "063c81cb09eb7583",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch485theheadlesshorsemansvisiteeriesurroundings_assets_all_49b9fb637ac9815d066b275bdc101b73.bundle",
+    "bundle_sha256": "f1830ceb3abc9a2e11ed4d6918f39563764d4aae63482963aef2eeda4f079702",
+    "swf_sha256": "600436975e9d4055e157b3a9fde112a8aebfe69361e80f33942b38c3ba10e690",
+    "manager_sha256": "e001181cf389840ceeb53c08f0d93a0ef66294088451ef2736062e1c3b1c25fa",
+    "sprites": [
+      {
+        "name": "rope",
+        "sprite": 123,
+        "position": [
+          574.0,
+          138.0
+        ],
+        "before": "raven",
+        "after": "lionhead",
+        "tag": "2651007b001eb3605640726f706500",
+        "initially_hidden": false,
+        "bitmap_offset": 361154,
+        "bitmap_length": 2077,
+        "size": [
+          27,
+          103
+        ]
+      }
+    ]
+  }
+}

@@ -361,7 +361,18 @@ def mode_options(kind, manager_error=None):
     return {} if kind == 'ordinary' else {'experimental_mode': kind, 'manager_error': manager_error}
 
 
-def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode=None, manager_error=None, static_diagnostic=False, selection=None):
+def _highlight_clue(highlights, threshold, bbox):
+    # A 5x5 max filter only expands a clue by two pixels.
+    size = highlights.size
+    x0,y0,x1,y1=bbox
+    region=(max(0,x0-2),max(0,y0-2),min(size[0],x1+2),min(size[1],y1+2))
+    threshold=threshold.crop(region)
+    contour=ImageChops.subtract(threshold.filter(ImageFilter.MaxFilter(5)),threshold)
+    glow=ImageChops.lighter(contour.point(lambda v:round(v*.9)),threshold.point(lambda v:round(v*.25)))
+    highlights.paste(ImageChops.lighter(highlights.crop(region),glow),region)
+
+
+def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode=None, manager_error=None, static_diagnostic=False, selection=None, legacy_source=None):
     out = Path(output)
     if static_diagnostic:
         out = out / "static_diagnostic"
@@ -384,11 +395,20 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     from .item_aliases import reviewed_item_bindings
     bundle_digest=sha256(bundle)
     manager_digest=hashlib.sha256(json.dumps(item_manager,sort_keys=True).encode()).hexdigest()
+    clues = []
+    names = dict(tl.names)
+    if legacy_source is not None:
+        from .legacy_clues import load_clues, insert_clues
+        clues = load_clues(legacy_source, bundle_digest, manager_digest)
+        for spec, _, _ in clues:
+            if spec['name'] in names.values() or -spec['sprite'] in tl.objects:
+                raise RenderError('Legacy placement already exists')
+            names[-spec['sprite']] = spec['name']
     if experimental_mode and manager_error:
         manager_digest = None
         items, animation_keys, issues = {}, [], [manager_error]
     else:
-        items, animation_keys, issues = parse_items(item_manager, tl.names,reviewed_item_bindings(bundle_digest,manager_digest))
+        items, animation_keys, issues = parse_items(item_manager, names,reviewed_item_bindings(bundle_digest,manager_digest))
     item_binding_issues=list(issues)
     if bundle_digest in VISUAL_FAILURES:
         issues.append(VISUAL_FAILURES[bundle_digest])
@@ -455,6 +475,8 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             except (ValueError,KeyError) as exc:
                 record.update(status='unsupported',error=str(exc)); issues.append(f'Object {oid}: {exc}')
         rows.append(record)
+    if clues:
+        insert_clues(clues, rows, drawables, state, items, sprite_bounds)
     rowmap={r['object_id']:r for r in rows}
     for oid in items:
         if oid not in state: issues.append(f'Required hidden object {oid} is invisible at frame {frame}')
@@ -581,9 +603,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
                     markers.append({'object_id':oid,**items[oid],'label_source':'item_manager','label_verified':True,
                                     'bbox':list(bbox),'visible_pixels':threshold.histogram()[255],
                                     'anchor':anchor,'anchor_alpha':visible.getpixel(tuple(anchor))})
-                    contour=ImageChops.subtract(threshold.filter(ImageFilter.MaxFilter(5)),threshold)
-                    glow=ImageChops.lighter(contour.point(lambda v:round(v*.9)),threshold.point(lambda v:round(v*.25)))
-                    highlights=ImageChops.lighter(highlights,glow)
+                    _highlight_clue(highlights,threshold,bbox)
         transmittance=ImageChops.multiply(transmittance,ImageChops.invert(alpha))
     yellow=Image.new('RGBA',size,(255,225,0,0));yellow.putalpha(highlights)
     solution=Image.alpha_composite(complete,yellow)
@@ -608,6 +628,8 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     if selection is not None and selection.paths:
         selection.selected()
         issues.append('Manual object exclusions applied. Custom snapshot only.')
+    if clues:
+        issues.append('Legacy recovery preview: original Flash clues shown alongside Unity layers. Gameplay visibility unverified.')
     issues=sorted(set(issues))
     valid=not issues
     destination=out if valid else out/'incomplete'
@@ -615,10 +637,10 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     files=[]
     for name,image in [('scene_empty.png',empty),('scene_complete.png',complete),('scene_solution.png',solution)]:
         path=destination/name;tmp=path.with_suffix('.tmp');image.save(tmp,format='PNG');tmp.replace(path);files.append(str(path))
-    from .reveal import target_evidence
+    from .reveal import target_evidence, reveal_sheet
     evidence = target_evidence(ordered,rowmap,size,destination) if not valid and not experimental_mode else []
     from .nested_pose import POSE_SELECTION_VERSION
-    report={'isolated_targets':evidence,'diagnostic_omissions':diagnostic_ids,
+    report={'reveal_sheet':reveal_sheet(complete,evidence,destination),'isolated_targets':evidence,'diagnostic_omissions':diagnostic_ids,
             'experimental_mode':experimental_mode,'status':'validated_snapshot' if valid else 'incomplete','scene_dimensions':list(size),
             'solution_dimensions':list(solution.size),'solution_scene_box':solution_scene_box,'named_pointers':len(markers),'nested_snapshot_instances':nested.audit,
             'unverified_named_pointers':0,'total_named_pointers':len(markers),

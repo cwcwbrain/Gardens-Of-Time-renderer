@@ -68,6 +68,24 @@ REVIEWED_ITEM_BINDINGS = (
         'object_id': 96,
         'evidence': 'docs/validation/reviewed_item_aliases.json',
     },
+    {
+        'scene_id': 'ch280NavyDayCommanderinChief',
+        'bundle_sha256': 'b53a774538105f851a498421fcf6e2e0555a6df44601e1463c207e99e64cba29',
+        'item_manager_sha256': '1db6f293f5daa4da01ea728e0bed24eb83630123f9b23bbe7aa833e2ebc15a2f',
+        'manager_key': 'greencurtain_280_com_chi_ini',
+        'encoded_name': 'bluecurtain',
+        'object_id': 76,
+        'evidence': 'docs/validation/drape_music.json',
+    },
+    {
+        'scene_id': 'PuppetTheater',
+        'bundle_sha256': '225a15ecac05688ae2352147b46dcc1242517bcbf9aa3e5444553649609dbbc3',
+        'item_manager_sha256': '74ef033a0dadfa6830ad98933b0aa5aa507669bb0ff7a94dd87d0d5b95eda712',
+        'manager_key': 'musicnote_pup_the_ini',
+        'encoded_name': 'musicalnote',
+        'object_id': 88,
+        'evidence': 'docs/validation/drape_music.json',
+    },
 )
 
 

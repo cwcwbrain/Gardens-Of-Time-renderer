@@ -1,0 +1,144 @@
+chapter,title,scene_id,variant_id,status,pointers,extra_art,supplement,issues,bundle_sha256
+1,Hourglass Study,VictorianSceneRedone,6234e0da83eee691,validated_snapshot,61,2,,,94478236229ce61bf7a35ac5550dca905425b0c2de07540836673472df6e470b
+1,Hourglass Study,VictorianSceneRedone,7a1420d58dd6d1f0,validated_snapshot,61,2,,,c6388738aeb7469101e4b49c1780d7e5fc110114b9754fe47c8b2b5f810edc90
+3,Suzhou Gardens,ChinaGardenRedux1,2ea3fe135b389b3b,validated_snapshot,70,1,,,7e897e45b7ad2c4f8ce17be78db91f33c067cc7106ca7b278ed2c59f58b9984a
+4,Hanging Gardens of Babylon,HangingGardensofBabylon,bc59135aad0fec52,validated_snapshot,53,16,,,0f9af1d99d247dfff143a5a14bf7c0bdc6a145ea23262da978bb8c2bb36f18ab
+4,Etemenanki,TowerOfBabel,f04b8230296b3eeb,validated_snapshot,70,2,,,42751364461cf110385801eca69ff8073af2a239ef4711399aee26787e15395f
+5,Italian Carriage,ItalyWoodenCarriageInterior,082fe53373e0cf05,validated_snapshot,73,1,,,78b3ca2806a7fead26e11f7ac3edf4f003c4fa1414ccca55de46b2085715abfe
+5,Greek Temple,AncientGreekTemple,e9063e2adb394b83,validated_snapshot,70,1,,,ec40917b953aa1a00ffccfced9815dab4512ebc9818f476ac2925879e40aeaf4
+5,Garden Of Hesperides,GardenOfHesperides,ba4973f773e1766d,validated_snapshot,50,1,,,4e02cd23eb831ede320913dcf60d936e73a443b9bec102bc6c305cb48fe08165
+6,Relic Trunk,victoriantraveltrunk,153ce234ecbe155d,validated_snapshot,53,1,,,d0913b8edffd5c538e80d9d1b0cc40a866397793d641d788ef30e91dec0e3ddc
+6,Al-Azhar University,AlAzharUniversity,017650e4c9d10890,validated_snapshot,65,3,,,958b4d294780b667d1500b0cfaa54d6c16de4f2d1c60df28fce5bdceca014811
+8,French Battlefield,BattlefrontFrance1812,f1ea968a2df02f4d,validated_snapshot,72,2,,,ef41bb795d974e256c959b54209d31ac9ad685e4d87f53b96c7b19721cbedca6
+8,DaVinci Studio,DaVinciStudioRedux1,09330039963fbd4c,validated_snapshot,65,1,,,94f1458842ecbbfa3f9b3d8fabf009e60b24ca94be35e7c1bd82b05e1f1bdc3b
+8,DaVinci Studio,DaVinciStudioRedux1,0bfa07cd81365ec7,incomplete,,0,,"Expected one GAF asset, found 0",cccc56dbdc8a7544b6afebc8452eb74fc24cee61904e6603960cba75ad6eb136
+8,DaVinci Studio,DaVinciStudioRedux1,98e9db7c3aeda027,validated_snapshot,65,1,,,d67919297b4996ecedab47fbdd010d63a9387cef9afa9c1964621ee7c4c36f89
+9,Palace of Heavenly Purity,ChinaRoyalPalaceRedux1,bc33cddda236b41e,validated_snapshot,64,1,,,0e76053c20c242d887b9d5e3e0ce99c7bbe7e5f90111b6a70898768dfcaae044
+10,Aurora Borealis,AuroraBorealis,afb5a2783ca8df2f,validated_snapshot,44,2,,,45b939964ac4edf66fa750807f17b6f3cae7eef4f6e481fc1a58486069215e4b
+10,Roman Imperial Throne,ColosseumEmperorsBox,0b22bdacff61f9a1,validated_snapshot,69,3,,,a7c3526baf98c776d1d51ed70a3501bb9c32f67f39b2b0168755c175e5fbe91b
+11,Wild West Town,WildWestTown,d5969f55e920bdf0,validated_snapshot,64,1,,,10c4b44cb4bf6090e6d05e4bd93934e103c97ea4320a9d410ac81a0a8c56ffdf
+11,Varanasi,Varanasi,79a8f598e42306d1,validated_snapshot,62,1,,,146572c736180f86b0d7e31924f3538998a1cc2e52a0be75d7a7548b647daa42
+11,Taj Mahal,TajMahal,78a6ed6eb9d6a1ae,validated_snapshot,46,1,,,c22e3e0ccfb00ed3d72f154ab87e43e67ecd352b3b59004ebc21337f0ef08875
+12,The Great Train Robbery,GreatTrainRobbery,69f61747078e64c2,validated_snapshot,57,1,,,cc75dc9fe955a4842bcaeda2be229a3bf286ddc7d260441b996d9f6e4087bf69
+12,Sheriff's Office,SheriffsOffice,457b446dcb9dedf8,validated_snapshot,53,1,,,1b48168bbbdc06a290deb8c883a3ee2b024098ca573c62a3aee32d8a0e980bbd
+12,Whistler's Mine,GoldMine,ca5049caf89b6d31,validated_snapshot,60,1,,,0c99968e88e27f0d2ca9254e3715ef8e886941e06ffbcc611e448b6953090419
+13,Sydney Harbor,SydneyHarbor,2455510c732b37c6,validated_snapshot,39,2,,,9a5eafbba05530ea1546162a08892975e64dd3327a2d553c08be2931d9bcdc78
+13,Sydney Harbor,SydneyHarbor,fdce2d7c2443a31d,validated_snapshot,39,2,,,454c61c8bd194ce8668ec914cfc534129427aa36f5042b16f83875304552e7f1
+13,Uluru,Uluru,04f6aa8ee9cc149d,validated_snapshot,25,3,,,2dc35ec89e34150c9b52371078db415fe2f87cc78ba12f8426ad338c739216ae
+15,Guinevere's Balcony,GwensBalcony,9e3c5e3dc1ed0bb8,validated_snapshot,48,2,,,688fdf63c6a440ab7ed5f677c8d20f5c81b412b95b5b42eb1a452e1eec8b3a0e
+15,Ruins of Florence,AbandonedItalianScene,7bb002d70d80058b,validated_snapshot,58,12,,,fb781544ba04c02e37af5141f6278a9005a5be4d622218be7e01a3b2debc51cf
+15,Winter Palace,WinterPalace,9bd0ae2a706a1150,validated_snapshot,43,21,,,6ef7a29863cd68d63d0f2609869a11969e6ed86b4c7cedb4afd44dae23318cbe
+16,Tortuga Tavern,PirateTavern,7fa1791f70f14ded,incomplete,68,1,Separate reveal sheet,"Hidden object 118 lies outside encoded stage: [1422.3499755859375, 391.0, 1518.3499755859375, 479.0] | Solution marker count differs from identified hidden objects",3143146e2afb5bbae08bc364e1645b54d849ab22a4a60a52da3a4eeb86016be5
+16,Kremlin Wall,KremlinWall,280942b6e8af6907,validated_snapshot,56,8,,,410f16b838c642eaafb8375e220c67c7e8c98aed8e6748a2b4e818d344bb2a12
+16,Treasure Cove,PirateCave,52b9cc07e4ce3bff,validated_snapshot,59,1,,,20c226ac141b3530766f7683ae43a283f49c6d4b481c231338d3e8310c9c6c74
+17,Manhattan Office,CornerOffice,d068b755fdf55430,validated_snapshot,70,0,,,0acf41ce678313b93651e0a137a284ae568e05ee72d2b3b157bec83ec60430ea
+17,Fashion Show Backstage,FashionShowBackstage,ed903199d5c66d3a,incomplete,68,0,Separate reveal sheet,"Hidden object 105 lies outside encoded stage: [1340.949951171875, 703.0, 1449.949951171875, 778.0] | Hidden object 148 lies outside encoded stage: [-120.94999694824219, 174.0, -28.949996948242188, 235.0] | Solution marker count differs from identified hidden objects",e771c2ee83f8bb53bffd071a555aae41430edf7d9f39fda9fcb4693ed65e2442
+18,New York City Street,NewYorkCityStreet,4c2afb3c72caa256,validated_snapshot,64,1,,,cd04672d70db359bd23c872ff40b3adb78815f480bcd6ab2cbdfd0a52bffba99
+19,Neuschwanstein Castle,Neuschwanstein,118eda08f4b4c026,validated_snapshot,67,1,,,1965300430d07310c2160cbfb54fd8e8ae5f503b15bcd15ee8c53613a10198eb
+20,Tubbataha Reef,TubbatahaReef,d076743e135ac96f,validated_snapshot,67,0,,,162bc24077d827a92c476a948c8313f9f05f86540d91443208501e1a6a7a0a77
+20,Tubbataha Reef,TubbatahaReef,de36d2ba2d7dfc71,validated_snapshot,67,0,,,1c553fc634223e9681f249d5125630f4a619330e78d8082a5966ba6b930eaaed
+25,Maid Marian's Chamber,MaidMariansTower,95a1bb304fb5a47e,validated_snapshot,68,1,,,d1a6392ac658ae73d395fdb65d9239fcd006ce2bb1b5bdf6209812b4ee181856
+32,Prehistoric Cave,PrehistoricCave,5ceade1a9792163a,validated_snapshot,46,14,,,22da6da8631db360ffe0384424a19c639e437850f87262f0aab7af0761efa9a7
+34,Sagrada Familia,SagradaFamilia,56e99370b9152ae3,validated_snapshot,70,2,,,9e57878a74bc27d31d508da3411ed22bd9c604f5ee917095bee082813af8cae0
+35,Luxury Ship Cabin,VanityTable,9cff36a4290b8e0f,validated_snapshot,64,1,,,70422f60724b15890868d969b81c756bedd2fedfa2118edca0348fb954327959
+38,Electricity Experiment,BenFranklin,75a06a024ce90e5a,validated_snapshot,66,1,,,64516e91f8a479a830efb29048ad6e15bebab189f1cec111626b8a9cdee40dc0
+39,Traveling Circus,TravelingCircus,2f31528044c2d1be,validated_snapshot,67,2,,,176de2a8573c342d8bb30924a2fb46ddf25a42931c018fc42b4d8324f1a402ab
+39,Traveling Circus,TravelingCircus,81a9dec75c7c5c25,validated_snapshot,67,2,,,1e2957e2559a7f171086ddef3396c9e01c131c3a2e68120c70061aae19c94cc5
+48,Painted Ladies,PaintedLadies,ae02ff746db83be8,validated_snapshot,64,1,,,40eb75bda0e7bdf29a88826eaf4567fc43b7dfadf25c5d18f7a05fa274f3674f
+52,Potola Palace,PotolaPalace,3a58e9d63143d143,validated_snapshot,57,1,,,0b30ab37fb1203518602067d68f6c98510526924941b365175b34abe1b184b27
+53,Maple Leaf Lodge,SkiLodgeInterior,2eb0256f007efcf8,validated_snapshot,64,1,,,74b38de574f37266aa45f7ee1b7fb2a6fed7598c9c0f730c3d7b1c33331faa11
+61,Charles Bridge,CharlesBridge,90e7196379208537,validated_snapshot,68,3,,,25829dbb7372106f256e7bc3a4aec74b469d93228357d5fc3828e35a83891c9a
+71,Chalet Fondue Dinner,Fondue,d7f23d64ab4758a0,validated_snapshot,67,1,,,f382018165225e39a891761250ac0841058f480291d332cbd61aadcf768206e5
+79,Destiny Lofts,ReversibleDestinyLoft,0b4b6bcec8b5f6e5,validated_snapshot,66,1,,,a9e3d87cd7c83007c28a7c15a5501e8fe73c7170f664235c6a1e849d1483bff6
+79,Takeshita Street,HarajukuStreet,fd99fbda9ca148e1,validated_snapshot,67,1,,,a4c09a7d2b91a32d2d8874e166c82213a6835e93e6343d740c5071aede6640d2
+82,Thieves' Entrance,AliBaba40Thieves,156c235d71acaa97,validated_snapshot,61,1,,,b0ff452cc09d281b34300eb2d83a84d8b4d81135d9a501bf417d9ed069bbb6ca
+94,Tomte Tradition,TomteTradition,cdd9029aab1b1efe,validated_snapshot,67,1,,,a6b900a91c587649c7809c0210a7db28fc8d2efe7b5c28c9fbaf02ccc1ddc5a7
+94,Tomte Tradition,TomteTradition,a93cd48d268d06dc,validated_snapshot,67,1,,,870243dfd7ca77d977e58c874c0bf0d6a18814a2d54558f77a33a1089fb46f66
+97,Royal Luncheon,LunchKingLouis,f8653821ab1b3b03,validated_snapshot,66,1,,,24747e71ba86160b186279a3fc8b08d1a7df0d25dbf86237e5234c19efd73ccf
+109,Temple of Ixchel,Ixchal,a19d5a4f3e2db6e2,validated_snapshot,70,1,,,74e426734ef3eaf57dfcbf37500b378be2c81b52ff7d01ed6df46f4c4e6bac63
+139,Amsterdam Hotel Room,AmsterdamHotelRoom,90a69ff9ef175056,validated_snapshot,61,1,,,ece5d195c92b6aa02d940e3139d4cfd2638c71e41e08a4462e71f4a5f05600ea
+149,Arboretum Crime Scene,GardenInvestigation,fb369aaeeffc7b04,validated_snapshot,62,1,,,76c761d8ac58310332ff752d87ba49f5dd5d79f5d74ced0183486ab73b1def3c
+156,Art and Crafts Day,ArtandCraftsDay,55e21043f564df1b,incomplete,61,0,,"Item backpack_art_cra_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",cf38bc1796a83e957a5316a646a967e17d44b21eac1582c61e698788e36e2036
+163,Cruise Begins,CruiseBegins,49214b787240039b,incomplete,59,0,Legacy preview: 60 pointers,"Item noose_cru_beg_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",b16257b9977f5b29119b1633436af29c97f4cf0ae8b65d69001246017afc7118
+164,Island Safari,IslandSafari,2ccfd44214742ab8,incomplete,59,0,Legacy preview: 60 pointers,"Item beehive_isl_saf_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",3ca346b00ed12a9147097a4565548245da806eb20cb578424206789c9c37658d
+165,Pike Place Market,PikePlaceMarket,ebd81d4260a55a35,incomplete,59,0,Legacy preview: 60 pointers,"Item fruitneonsign_pik_pla_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",a1c108b3da04057b1ac78bd1337c58008c8a05b59e23074e0d7e853db12dc9d8
+165,Skagit Valley Tulips,SkagitValleyTulips,cbaa378f0b32f35b,incomplete,58,0,Legacy preview: 60 pointers,"Item reindeer_ska_val_ini: expected an unambiguous named-part prefix, found 0 | Item snowarch_ska_val_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",458a66df7f33fd41db2abec6fde3b331943c63e7c6f1eef7038bf786789b70fc
+166,Machu Picchu Llamas,MachuPicchuLlamas,365170f2e292cc87,incomplete,59,0,Legacy preview: 60 pointers,"Item sack_mac_pic_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",68354e3d9aa7103c131674314700fe3796d491e0987ca94934751cae03588cf6
+168,Marrakech Medina,MarrakechMedina,c9b5c8d31ee8bae3,validated_snapshot,61,3,,,16e9cc8048d8809396b8976f12717a733bca0e6c10b1ccdabe63fed28ff14c8d
+168,Desert Camp,DesertCamp,90e9e558859759a8,validated_snapshot,61,2,,,59d75d5f848d4c4e5962b035524fc9d141deeec005cddf306a724afd563754a0
+168,Chefchaouen City,ChefchaouenCity,4d63f784f41b2a4c,validated_snapshot,58,4,,,07f4dc521441937e5f1b71888efd8b98870d0afed1bc0dd30ff8baae6f6ee458
+169,Bratislava Trams,BratislavaTrams,5edf39eebde9f884,validated_snapshot,56,3,,,329d83bcd462fc3d4055347e06978d9bb960bf9933db4b97fa6501c5f569ae32
+172,Stanley Park Joggers,StanleyParkJoggers,4a5de5a705cd6795,validated_snapshot,59,2,,,13a0bfecd5d773d3970b673bf7ba058697d2e70393f523fd58cbe145e82e467d
+174,Playground Fun,PlaygroundFun,cc6bee74c1a8aca8,validated_snapshot,60,2,,,0cfa5eecb2842063295efc9b90d71882e0494d3f42e96f63c19d32f671465a2d
+187,Camel Dance,CamelDance,3ea9e3f886c26150,incomplete,61,0,Separate reveal sheet,Hidden object 114 has no visible pixels | Solution marker count differs from identified hidden objects,f071dfe26c7ceaae5c9d6c7b838f7fbbb1d1a50f873021d6704059bb2b997a77
+194,The Lead Actress,TheLeadActress,db2a4cc7db2eeb94,incomplete,59,0,,"Item pearlwatch_the_lea_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",e7c5a6f79b156fb0db3d268088cc64e39eb1c3c8acdcbe10b8578d05afa2c5df
+194,The Lead Actress,TheLeadActress,952da8b0abda6370,incomplete,59,0,,"Item pearlwatch_the_lea_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",901c29926b0cda75ca2c514d589e9b7cb8321fda11640032ec5b2eefd00ab864
+198,Egg Hunt,EggHunt,c8ce3e8162c962bb,validated_snapshot,56,5,,,43c78984e8183cb7f3784fc16a9f837dd386a14442ba46eca786b17e50595f7b
+203,Food and Friends,FoodandFriends,4a26d589bb253b08,incomplete,60,0,,"Item clubsymbol_foo_fri_ini: expected an unambiguous named-part prefix, found 0 | Item fleurdelis_foo_fri_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",e0939b1fc292b0b7773384a52b4624ff734c7d7321af72480445b595eefdf10a
+218,Loading the Wagon,LoadingtheWagon,fe61afa84729a492,validated_snapshot,57,1,,,2f609b6c4ceec6d5d4458a2c0740f8e722e73744b7aae50f2fbc4df38b1122a2
+222,Teddy Toy Store,TeddyToyStore,814b03775764b538,validated_snapshot,54,5,,,de0d91d02da9462d4212fe527d2d9895606b0f936464fbc0a30f2d5ebf60a0b9
+222,Teddy Toy Store,TeddyToyStore,37fdc8bc4aa0ce68,validated_snapshot,54,5,,,9da818849a83ed69aef48876fcb34324c8f7b1f4049bb358e0ee13ace03476ad
+224,Vermanes Garden,VermanesGarden,5a31008e27c4e6bb,incomplete,58,0,Separate reveal sheet,Hidden object 73 has no visible pixels | Solution marker count differs from identified hidden objects,a9b68a1db9af95c21ad534c59beb3e1561d3cc8f155c85d1b9dd486bde4d7c4c
+243,Royal Dinner,RoyalDinner,031eae19e50d7d5e,incomplete,60,0,,"Item pipe_243_roy_din_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",3746dba1a2893ee46e9cefadcd4d427007db0d93c9afcacbde11d69857b8c44a
+244,Hotel Arrival,HotelArrival,596e057862f3d837,incomplete,59,0,Separate reveal sheet,Hidden object 68 has no visible pixels | Solution marker count differs from identified hidden objects,ac495a6efa370e6ecae977228c3dbcf7d4c7d3743fb5d4e8e2e7e63b1f4d55dc
+277,Mysore Palace Grounds,ch277MysoreMysorePalaceGrounds,57819c8b3944c7f7,incomplete,61,0,,"Item redrose_277_mys_pal_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",ac4ead9227765459addc1c9143b0e9b895a84ed80e1815d2a34c1102b679b4fc
+279,Realm Rings,ch279FairyRealmRevisitedRealmRings,62e9629b9d43d904,validated_snapshot,60,1,,,f54bafb36ae8a7fcd48c739fd4752b55316b9cf33410c00781e12460803a2fb1
+280,Commander in Chief,ch280NavyDayCommanderinChief,a225c6fd380c9ebe,validated_snapshot,59,0,,,b53a774538105f851a498421fcf6e2e0555a6df44601e1463c207e99e64cba29
+291,Whale Watching,ch291PatagoniaWhaleWatching,afce244bc2b0da15,validated_snapshot,59,1,,,db67547ab566df9f5921bba47c5efb2e37fe264fc79751254ed8f1a610a81dad
+295,Mardi Gras Floats,ch295MardiGras2018MardiGrasFloats,8c8d7ecd36005906,incomplete,58,0,,"Item pinkcap_295_mar_gra_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",0eed3f861de0e738bd4063e5868ab28464bd6090395542cf6c472a15afdc6023
+298,Bumper Cars,ch298CarnivalDayBumperCars,90fc31a043accebf,incomplete,60,0,,"Item armbracelet_298_bum_car_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",113d66e84020ca217de1ee73ca222939ebf43975c441a396e8421f7a8c1c481c
+319,The Walk of Fame,ch319HollywoodTheWalkofFame,95b8e8d6fe3305dc,incomplete,59,0,Separate reveal sheet,Hidden object 86 has no visible pixels | Solution marker count differs from identified hidden objects,64caeddfb6c26f46fd7e429b5666de6a309bc640d5dad6fca28049493f6dd314
+342,Getaway Cabin,ch342WinterVillagesGetawayCabin,b3ea4aee60cf3bf5,validated_snapshot,58,1,,,c856f49701eacb130d6e156b24fd14fe56c2f1022e394758b6e2bc759356cafb
+347,Walking on a Rainbow,ch347BeMyValentineWalkingonaRainbow,9ed188ef662c3f45,validated_snapshot,56,1,,,669ebe7da525e91d866b3add2cf1a268c5ccf0415a79c444374bdd14a9dd1f9c
+352,Wine and Cheese,ch352VeniceofHollandWineandCheese,cd6e2500db0664a0,validated_snapshot,60,0,,,2537cfb2295a5e0b0476eb53056fcfd04fd7362e1fb39710b5051f77c092a17c
+363,The Ambush,ch363WildWestTheAmbush,7ee6f151b1f6ac70,validated_snapshot,58,1,,,a196869190d7473eeeb78ebd25ecda69860f0734f7f664a8238c7c3ccf9dbd78
+363,Beautiful Countryside,ch363WildWestBeautifulCountryside,05e78ea987c329b3,validated_snapshot,58,2,,,e0d763165bfd852ea6e1061af57648a6fd00a7c84f5bc0f19c92acab4a885d25
+366,Great Pyramids of Giza,ch366CalmaftertheStormGreatPyramidsofGiza,05304684375763cc,validated_snapshot,57,1,,,83d5678514d8479811608065005e27a787eee596661544ed84f1944d1f0376ac
+373,Running an Errand,ch373HistoricalInventionsRunninganErrand,442c8c025fb17b83,validated_snapshot,30,29,,,990330b1a6ed99ef5a4c10f07bcfe8180954fbc24be5b3189c05bb408bb9d97e
+419,Mythical Garden,ch419CreaturesMythicalGarden,4a802e4806ea74f2,validated_snapshot,59,1,,,fadc5f85462f2d359e56954edf613ccdc7b8e4678b283f109b67eeaa25860a7c
+441,ICE Castle Park,ch441SkiingintheMountainsICECastlePark,d19c92beaf981612,incomplete,57,0,Separate reveal sheet,Hidden object 101 has no visible pixels | Solution marker count differs from identified hidden objects,54b883739543ba6f87da68c3f86f275b3c3062daccc9f18e75478ec4a85f40ff
+441,ICE Castle Park,ch441SkiingintheMountainsICECastlePark,f8a77ea08e83d1e9,incomplete,57,0,Separate reveal sheet,Hidden object 101 has no visible pixels | Solution marker count differs from identified hidden objects,4e69550eefde2f8233525f0571fca0a995c6e84cac89ce83eb6a636f655c2acc
+450,Griffin Arena,ch450WinterAnimalFortressGriffinArena,a07826d5fceac2aa,validated_snapshot,27,32,,,a2a49ba9775c42534957617c2f95178b91bd6ebd948ad1dce6df7d8ba20afda0
+452,Polar Lights,ch452TourofTromsoPolarLights,90b0e9571526aa61,validated_snapshot,57,1,,,d035381dd4b0326600478d895b4f826560df1cb7efa29fa10394332ef678fe49
+457,Dzibilchaltun,ch457MeridaArchitectureDzibilchaltun,79b2a1c4e2f15a4b,validated_snapshot,59,1,,,77e48b5897a3c75e5c8db792703e85d4dea2b6569ddc5b0f1f37e73cc9c3704b
+469,Bedazzling Glow,ch469MagicalForestinTroubleBedazzlingGlow,f3f942a8420a5356,validated_snapshot,31,29,,,3ae2838d0e55549442d758367ec2c74e780ea050c04c475b1c72bc30da114105
+471,Ministry Quarters,ch471FindingNataliesUncleintheCityofGoldMinistryQuarters,a8f1cd6781113cab,incomplete,55,0,Separate reveal sheet,Hidden object 72 has no visible pixels | Solution marker count differs from identified hidden objects,40308cc4841378c5f46acba1f8190763e0d6487dc30fef5a4100c96138c60b86
+476,Traveler Cabin,ch476WeatherTroubleattheVIllageofHarmonyTravelerCabin,ab1c4db329635c25,validated_snapshot,54,1,,,8b3c263c2678a8e0fc71e02a61e857b8674a4b361cb9bf993a2bcd2be5ed2864
+485,Eerie Surroundings,ch485TheHeadlessHorsemansVisitEerieSurroundings,063c81cb09eb7583,incomplete,55,0,Legacy preview: 56 pointers,"Item rope_485_eer_sur_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",f1830ceb3abc9a2e11ed4d6918f39563764d4aae63482963aef2eeda4f079702
+488,Early Morning Walk,ch488ThanksgivingDinnerwithOldFriendsEarlyMorningWalk,e7dd164d03551c37,validated_snapshot,58,1,,,e350feba01a2055bfbfb3276693ab030860ea08d93d4c0865e956c49990d8c77
+491,The Gornergrat Railway,ch491AvalancheRescueTheGornergratRailway,e8a48bc833e6be99,validated_snapshot,56,2,,,848c2fa5aa4fd42958b29c044b5c709a6602781fbad689cee4ca774df14e4449
+497,Groeninge Museum,ch497ACyclingAdventureGroeningeMuseum,f32e5dffbeb55ae8,validated_snapshot,58,1,,,6a523bdce96e9b5886358f2316d2cd092bcb8d3c516ade23764e919b9195dcd5
+499,A Special Visit,ch499TessasTroublingTimesASpecialVisit,bfdfa26e62688700,incomplete,58,0,,"Item rabbit_499_spe_vis_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",d6bf43889631a80ebcb799b9fdf018bdc2dc9344b39555cd136d52bf9bfbcb80
+500,A Lovely Garden View,ch500FairyTaleUpgradeALovelyGardenView,c37e9ab31513dbed,validated_snapshot,56,1,,,151c629c6a1cc32b2455e76bb062ca0c495158bfc985ef4bf22b58af76dc1857
+502,Muttrah Souq,ch502ADifferenceofSpendingLeisureTimeMuttrahSouq,dfb656e1405a7100,validated_snapshot,61,0,,,c8fc650ed5f5e33d3f7b168aafc77ca71c2c5a13ec51a5a9b8238ea9c9f9ebbe
+502,Wahiba Sands Camp,ch502ADifferenceofSpendingLeisureTimeWahibaSandsCamp,3f4f376a75b31af5,validated_snapshot,56,1,,,d4bfac8158d77124843a633e6d7fd24c35ea3abd197909c3c0b8dacacb825350
+509,Easter Festive Mall,ch509EasterRingHuntEasterFestiveMall,ffd29aeb8a4ce38d,validated_snapshot,59,0,,,1ff326c9906b657ba4e5aaa6a29ae5536b62a4eb79e799ee8eda2260018e926d
+514,Walk In Cheekwood Gardens,ch514ChaunceysTourRivalWalkInCheekwoodGardens,3930b49b59ee4f17,validated_snapshot,54,1,,,df3c33cd573da2dcca4740bde341a0cd76c9a10164980bb1d3cf05fc2080bcef
+523,Waterway Traversal,ch523FloatingPortCityWaterwayTraversal,11e9c57736746d8e,validated_snapshot,58,1,,,43952d16a342ba7eabc6134be576fb0e1ea7c40cf33f9d9fde5dd8eee8d07afc
+532,Nightwalk at Gastown,ch532LookingforaFriendNightwalkatGastown,faf794f54cec3d13,validated_snapshot,57,1,,,b0d888368376a6731396ac7f8164a1c953873742bc7a163396aeb67ea23a4293
+539,NYC Veterans Parade,ch539ATourGuideTrapNYCVeteransParade,ccb650112357554b,validated_snapshot,60,0,,,5c8433bdfb2e28e82ee55068c1acfba6980934dba08e2ad82677a9f6f77f5e85
+543,Wreath Crafting,ch543AFestiveArgumentWreathCrafting,92872b0fe4377f2c,validated_snapshot,59,1,,,ef366698a536224e00cb288c1bf35f2a67f4c7dbe7cefdace514b54aedb7bae8
+551,Magical Blooms,ch551NegotiatingwithaVillainMagicalBlooms,e863e35dbaff436a,validated_snapshot,60,2,,,ec0366c93e0a0bc0915f0e06c92012c19137ffb523055346aaa69a9f094b5cfd
+554,Holiday Revelers,ch554MardiGrasDisruptionHolidayRevelers,9e9a2913d1f4cbbe,validated_snapshot,56,2,,,e66648e322712573b85f68eb2eb097a3235f26b23f3db46481f1cd83e0e0a574
+560,A Days Work,ch560MissingOldFriendsADaysWork,43ba1f7f291e5fb9,validated_snapshot,64,0,,,2d97505058fccba976c894f92c3cb9af1cfb0e958e71dcfc6a5b48f5a69b5a61
+567,Sovereign of the Heavens,ch567TheGatheringStormSovereignoftheHeavens,8f9558591bbf529d,validated_snapshot,59,2,,,3b39ec3cce8db46ed2c99baa9453c69ac9ca22dd36bf339eced31a08320062f8
+589,Spindly Shadows,ch589TheGameofAllegiancesSpindlyShadows,794f491f24f41d5c,validated_snapshot,59,1,,,3043a3c5215f45b02ef545836ec4e85b54891c08773470ba0c669791394ab82d
+590,Dreadful Run,ch590OfSkeletonsandMonstersDreadfulRun,0e5337d4a2ebdd98,validated_snapshot,58,1,,,59b13a7137398d84c46bacbcffdf615367fdc453d29633bc129c1e7d9885f1ad
+611,Tea Under The Trees,ch611BloomingAnomaliesTeaUnderTheTrees,eff84df4c37bdcd4,validated_snapshot,31,29,,,d9a74e7734a1c30329123a1872daaa92093806b2d2cbd06826fa919edb4cdffc
+614,Deduction in the Drawing Room,ch614SearchforInformationDeductionintheDrawingRoom,5d6c9f207ee3edbb,validated_snapshot,60,0,,,271271369da81a18256c6028fa2344b0ced7c4adee61488922cae52eb5bfe06e
+616,Summer Splash Bash,ch616SettingOutSummerSplashBash,c915d7b8617b99b7,validated_snapshot,59,1,,,f6aa1ed440e9151bb8105c5ed59f41aa46d8439b07c3f01e9179409963406d51
+619,Hyack Anvil Battery,ch619GhostsofthePastHyackAnvilBattery,423f21c5a10316c3,validated_snapshot,59,1,,,6ca2126555fc84d72d5982cef88cdc4c43287b32e3e1a43162c2489436e1e5b6
+627,Spirits In The Flames,ch627EchoesofTraditionSpiritsInTheFlames,387e1a8c8fe2615a,validated_snapshot,59,1,,,3b27aa6f715ef06b4a13d5f8bbda25525a75eaaf5b58eeba150baae74fdfba05
+643,After The Halloween Fog,ch643TheGraveyardGambitAfterTheHalloweenFog,efccefaa400602b5,validated_snapshot,59,1,,,44e286b24f19952ad3be0207619d5e10f1a1312ca13c7d0a2b91d96d5178cc39
+667,Eggchanting Meadow,ch667CastinShadowEggchantingMeadow,248eb19b37d0b78c,validated_snapshot,59,1,,,1f4486f9cffd2ba027e32a15cb1526ad51a4b083f42a2a5a7ceca8bd84207063
+668,Orchid Mirage,ch668TheDisposablesofDestinyOrchidMirage,557cf19377750def,validated_snapshot,58,1,,,9ae7b5d852d42b183a84f2a41f1a96224ebcd8da5fa02a18dc3bd2bb23a271cc
+669,The Luminous Depths,ch669TheLastFixedPointTheLuminousDepths,3ce06fef8a979915,validated_snapshot,59,1,,,a4f36f5e641dfacab3e2681fd87b59e16edba09392e1cf823efd61e361fab035
+678,Hometown Glory,ch678ConfessionsinGlassHometownGlory,9db9b46f8b194dc8,validated_snapshot,61,0,,,40ae76d2eea57199cb9c3250bdc2fde2396ad27400456dcce085fd5d2545a3b7
+684,Rooted in Discovery,ch684HeroicFlairandForbiddenTimelinesRootedinDiscovery,4caa152bc15a0f41,validated_snapshot,59,1,,,6b02f03ed133d2586cbf8cb5685d279e8ca373bc58144b408099c26fa283125d
+690,Barn of the Setting Sun,ch690AutumnMasqueradeBaroftheSettingSun,4c86c849b6b22aeb,validated_snapshot,59,1,,,29e53c03729d1ffd2cb739393de7f4e10bc2f5207f73716559f265b9092dc894
+718,Saints of Silent Study,ch718JudgmentofIntentSaintsofSilentStudy,85aedfc81f3e68ec,validated_snapshot,59,1,,,3f1215e89ea2f40ba4039af2cec4b18736e7746d8d6621765430ccb01d59b0c1
+746,Midnight Werewolf Funfair,ch746SecretsBehindtheCurtainMidnightWerewolfFunfair,dca77ce1cf66275f,validated_snapshot,60,0,,,0089e0414b6d5987c3a8712cb601ea9aff495fc8b049c06767849e5b0e7bce79
+746,Phantom Puppet Theater,ch746SecretsBehindtheCurtainPhantomPuppetTheater,aeffc714adb9ba9c,validated_snapshot,59,0,,,631ec810550aa8bf58b5e39923adf69b82f6d42d9acdc34960ca4abd809396fd
+746,Vampire Acrobat Pavilion,ch746SecretsBehindtheCurtainVampireAcrobatPavilion,f70bee657654a6fc,validated_snapshot,58,0,,,26ed1c10999719af37cd475b2ea176f021683eba93a73baddce5b06816071c8f
+,PuppetTheater,PuppetTheater,a1e180f63804974b,incomplete,68,1,,"Item bunnyears_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item ducktoy_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item eyeballs_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item hairclip_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item hornhat_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item mustache_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item pencil_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item spear_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item switch_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Item tongue_pup_the_ini: expected an unambiguous named-part prefix, found 0 | Not all Item Manager hidden objects were resolved",225a15ecac05688ae2352147b46dcc1242517bcbf9aa3e5444553649609dbbc3
+,LunarLanding,LunarLanding,74212ea3fdf3a7dc,incomplete,63,1,Separate reveal sheet,"Hidden object 114 lies outside encoded stage: [1432.0999755859375, 440.0, 1496.0999755859375, 518.0] | Hidden object 128 lies outside encoded stage: [-156.0, 379.0, -126.0, 412.0] | Hidden object 136 lies outside encoded stage: [-260.20001220703125, 518.0, -175.20001220703125, 573.0] | Hidden object 147 lies outside encoded stage: [-186.0, -230.14999389648438, 0.0, -141.14999389648438] | Hidden object 90 lies outside encoded stage: [-181.10000610351562, 481.95001220703125, -126.10000610351562, 564.9500122070312] | Hidden object 93 lies outside encoded stage: [1441.1500244140625, 290.0, 1562.1500244140625, 426.0] | Solution marker count differs from identified hidden objects",e8abcce777e3752d501ee517e7f5129fb28a15629949ef7b6395ae78210ee391

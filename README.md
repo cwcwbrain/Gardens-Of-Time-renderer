@@ -1015,3 +1015,60 @@ from the hash-checked BarkhorStreetFTD1 bundle. The background uses only
 the base plate. The furnished view includes the group's placed sprites.
 No ordinary target list or solution is verified. For offline use add
 `--bundle PATH` pointing to the same bundle.
+
+## Recheck the 133 reported scenes
+
+The [variant results](docs/validation/recheck_133.csv) cover 131 chapter
+scene IDs from the unresolved rows of the November report plus PuppetTheater
+and LunarLanding. The current catalogue had 143 variants. Of the 133 scenes,
+108 passed all variants, DaVinci Studio passed two of three, and 24 had no
+passing variant. The third DaVinci prefab lacks an embedded GAF asset.
+All three current Chapter 746 variants passed. Their older, incomplete
+bundles have different hashes and remain unverified.
+
+Use a dedicated output folder in Windows Command Prompt. This keeps the
+smaller roster and its checkpoint separate from your chapter library.
+
+```cmd
+python gardens_renderer.py --scenes data/recheck_133.csv --test-all --output "%USERPROFILE%\GOT\Recheck133"
+```
+
+The CSV limits the batch to these IDs. Repeat the command to resume.
+Add `--plan-only` to check selection first. See scene_test_report.csv for
+scenes and test_report.csv for variants. Validation checks scene structure,
+source bindings, coverage and clue visibility. It cannot establish pixel
+parity with the game. A nonzero exit is expected while variants are incomplete.
+
+Commander in Chief now binds the green drape to the verified green sprite.
+Puppet Theater recovers the music symbol but still lacks ten other bindings.
+See [sprite review](docs/validation/drape_music.json). Both fixes require
+exact bundle and Item Manager hashes. In the results, extra_art counts
+unclassified named objects, which remain unlabelled.
+
+When isolated targets are available, look for `incomplete/scene_reveal.png`
+and the reveal_sheet field in validation_report.json. This diagnostic draws
+covered clues on top and extends the canvas for offstage clues. The gold
+border shows the original stage. It leaves the actual render and validation
+status unchanged. Read the current report before using a previous preview.
+
+### Optional original Flash clue recovery
+
+```cmd
+python recover_legacy.py --output "%USERPROFILE%\GOT"
+```
+
+For one scene append, for example, `--scene CruiseBegins`. The six supported
+scenes are Cruise Begins, Island Safari, Pike Place Market, Skagit Valley
+Tulips, Machu Picchu Llamas and Eerie Surroundings. Look under
+`misc\Legacy\<scene ID>\incomplete` for the empty, complete and solution
+previews. A nonzero exit and an incomplete report are intentional. Check
+the issues list for any additional failures.
+
+Seven named Flash placements are absent from the corresponding Unity
+layers. Six have initial visibility disabled. The optional preview shows
+them using the original bitmap, alpha, signed positions and neighbouring
+layer order. Negative object IDs identify the Flash sprites. The loader
+reads data only, never executes Flash code, and checks the bundle, Item
+Manager and SWF against [reviewed source hashes](data/legacy_clues.json).
+These previews cannot certify runtime visibility and are excluded from
+the pass count. They do not update your ordinary checkpoint.

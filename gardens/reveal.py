@@ -103,3 +103,57 @@ def target_evidence(entries, rows, size, directory):
                              stage_box=[-left,-top,size[0]-left,size[1]-top],
                              encoded_bounds=row['encoded_bounds'], isolated=True))
     return evidence
+
+
+def reveal_sheet(complete, evidence, directory):
+    """Show each isolated sprite in context at its original stage coordinates."""
+    from PIL import Image, ImageDraw, ImageFont
+    from .annotations import visible_anchor, annotate_solution, validate_callouts
+
+    path = directory/'scene_reveal.png'
+    if not evidence:
+        return None
+    # Scaled copies would obscure the distinction between stage and margins.
+    left = max(e['stage_box'][0] for e in evidence) + 32
+    top = max(e['stage_box'][1] for e in evidence) + 32
+    layers = []
+    width, height = complete.size
+    for item in evidence:
+        x, y = item['stage_box'][:2]
+        with Image.open(directory/item['file']) as image:
+            box = image.getbbox()
+            if not box:
+                continue
+            tile = image.crop(box)
+        pos = (left-x+box[0], top-y+box[1])
+        width = max(width, pos[0]+tile.width)
+        height = max(height, pos[1]+tile.height)
+        layers.append((item, tile, pos))
+    size = max(width, left+complete.width)+32, max(height, top+complete.height)+32
+    if not layers or size[0]*size[1] > 6000000:
+        return None
+    canvas = Image.new('RGBA', size, (43,51,63,255))
+    canvas.alpha_composite(complete, (left, top))
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((left-2,top-2,left+complete.width+1,top+complete.height+1),
+                   outline='#ffe484', width=2)
+    markers = []
+    for item, tile, pos in layers:
+        canvas.alpha_composite(tile, pos)
+        x, y = visible_anchor(tile.getchannel('A'))
+        markers.append(dict(object_id=item['object_id'], label=item['label'],
+                            bbox=[*pos,pos[0]+tile.width,pos[1]+tile.height],
+                            anchor_alpha=tile.getpixel((x,y))[3],
+                            anchor=[x+pos[0], y+pos[1]]))
+    draw.text((10,5), 'Isolated clues   |   Gold border shows the original stage',
+              fill='white', font=ImageFont.load_default(size=16))
+    try:
+        sheet, box = annotate_solution(canvas, markers)
+    except ValueError:
+        return None
+    if validate_callouts(markers, sheet.size, box):
+        return None
+    tmp = path.with_suffix('.tmp')
+    sheet.save(tmp, format='PNG')
+    tmp.replace(path)
+    return path.name

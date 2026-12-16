@@ -1,0 +1,46 @@
+[
+  {
+    "scene_id": "ch280NavyDayCommanderinChief",
+    "bundle_sha256": "b53a774538105f851a498421fcf6e2e0555a6df44601e1463c207e99e64cba29",
+    "item_manager_sha256": "1db6f293f5daa4da01ea728e0bed24eb83630123f9b23bbe7aa833e2ebc15a2f",
+    "manager_key": "greencurtain_280_com_chi_ini",
+    "encoded_name": "bluecurtain",
+    "object_id": 76,
+    "evidence": "docs/validation/drape_music.json",
+    "variant": "a225c6fd380c9ebe",
+    "atlas": 1,
+    "crop": [
+      1714,
+      130,
+      205,
+      72
+    ],
+    "label": {
+      "gold": "",
+      "beginner": "Green Drape"
+    },
+    "review": "Green fabric sprite. Object 75, bluecurtain_1, is blue and already has the distinct Blue Drape clue. Objects 74 and 77 are red and white."
+  },
+  {
+    "scene_id": "PuppetTheater",
+    "bundle_sha256": "225a15ecac05688ae2352147b46dcc1242517bcbf9aa3e5444553649609dbbc3",
+    "item_manager_sha256": "74ef033a0dadfa6830ad98933b0aa5aa507669bb0ff7a94dd87d0d5b95eda712",
+    "manager_key": "musicnote_pup_the_ini",
+    "encoded_name": "musicalnote",
+    "object_id": 88,
+    "evidence": "docs/validation/drape_music.json",
+    "variant": "a1e180f63804974b",
+    "atlas": 1,
+    "crop": [
+      1664,
+      3,
+      45,
+      92
+    ],
+    "label": {
+      "beginner": "Music Symbol",
+      "gold": "G-Clef"
+    },
+    "review": "The sprite is a treble clef. The manager calls it Music Symbol. Other missing entries remain unresolved."
+  }
+]
