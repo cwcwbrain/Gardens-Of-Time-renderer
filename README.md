@@ -983,3 +983,22 @@ to reuse verified passes with unchanged renderer code and inputs. A changed
 or failed attempt gets a fresh folder. The command returns 1 if any variants
 are pending, failed, blocked or incomplete. Use `--offline` with verified
 cached metadata and assets. These are static snapshots, without timed gameplay.
+
+## Nine standalone scenes with Paradox counterparts
+
+Run `render_nine.cmd` from Windows Command Prompt in the extracted renderer
+folder. It selects only the nine IDs in `data/standalone_nine.csv` and writes
+to `%USERPROFILE%\GOT\Nine\scenes`. Check `Nine\scene_report.csv` and each
+scene's validation_report.json. Incomplete previews stay under incomplete.
+A nonzero exit code can mean some scenes failed validation even when others
+passed. The default chronology and chapter checkpoint are unchanged.
+
+To render one of the nine separately, use its exact ID, for example
+
+```cmd
+python gardens_renderer.py --scenes data\standalone_nine.csv --scene GatewayToIndia --render --output "%USERPROFILE%\GOT\Single"
+```
+
+The catalogue checked for this list had no exact standalone matches for
+AttacheCase, PoolHall or BarkhorStreet. Their FTD1 entries remain in the
+default chronology. VictorianAttacheCase has its own ID.
