@@ -894,9 +894,11 @@ python render_scene.py --scene LochNess --bundle /path/to/original.bundle --stat
 This view excludes changing unnamed flat sprites from a decoded root frame
 and records their IDs. It is always incomplete and uses a separate directory.
 For ordinary scenes with invisible targets, inspect isolated_targets in
-validation_report.json and target_*.png under incomplete. Transparent margins
-show the actual offstage placement. The stage_box field marks the original
-viewport. At most eight unmasked leaf sprites are saved per failed snapshot.
+validation_report.json and target_*.png under incomplete. Only in-frame artwork is saved.
+Sprites whose encoded bounds lie wholly outside the frame are excluded from
+rendering, object lists, required clue counts, solutions and recovery previews.
+The report records excluded_offstage_ids and excluded_offstage_entries.
+Partially visible clues still require a visible marker inside the frame. At most eight unmasked leaf sprites are saved per failed snapshot.
 No isolated image can certify a clue or change a solution.
 
 See [the focused validation notes](docs/renderer-recovery.md).
@@ -1047,7 +1049,7 @@ unclassified named objects, which remain unlabelled.
 
 When isolated targets are available, look for `incomplete/scene_reveal.png`
 and the reveal_sheet field in validation_report.json. This diagnostic draws
-covered clues on top and extends the canvas for offstage clues. The gold
+covered in-frame clues on top. The gold
 border shows the original stage. It leaves the actual render and validation
 status unchanged. Read the current report before using a previous preview.
 
@@ -1100,8 +1102,8 @@ python recover_remaining.py --scene FashionShowBackstage --output "%USERPROFILE%
 
 * **Reveal preview**. Open `incomplete/scene_recovered.png` and
   `incomplete/scene_recovered_solution.png`. Objects are exposed over their
-  original occluders or displayed in extra margins at their encoded positions.
-  The expanded solution marks the stage boundary in gold. The renderer checks
+  original occluders at their encoded positions inside the frame.
+  The recovery solution marks the stage boundary in gold. The renderer checks
   every pointer against the recomputed visible pixels. The ordinary complete
   and solution images remain available for comparison.
 * **Legacy or alternate preview**. Open `incomplete/scene_complete.png` and
@@ -1112,7 +1114,7 @@ python recover_remaining.py --scene FashionShowBackstage --output "%USERPROFILE%
   Mysore scene. Only the ordinary scene's Item Manager supplies labels.
   To run just the three alternate previews into `misc/Alternate`, use
   `python recover_legacy.py --alternate --output "%USERPROFILE%\GOT"`.
-* **Native**. Only verified, visible targets are marked. Check the issues
+* **Native**. Only verified, visible targets are marked. Tortuga Tavern, Fashion Show Backstage and Lunar Landing now validate with the off-frame exclusion rule. Check the issues
   column for clues without an established placement.
 * **Reference**. The incomplete DaVinci Studio prefab has a null GAF reference
   and no texture. The separate working variant has 65 pointers and its own ID.

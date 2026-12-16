@@ -57,12 +57,17 @@ class RecoveryTests(unittest.TestCase):
             visible = {1:(Image.new('L',(20,20),255),(180,90))}
             items = {5:dict(label='Offstage'),1:dict(label='Visible')}
             info = recovered_view(stage,evidence,folder,visible,items)
-            self.assertEqual(info['stage_box'], [100,0,600,300])
+            self.assertIsNone(info)
+            self.assertFalse((folder/'scene_recovered.png').exists())
+            evidence[0]['stage_box'] = [0,0,500,300]
+            clue.crop((0,0,500,300)).save(folder/'target_5.png')
+            info = recovered_view(stage,evidence,folder,visible,items)
+            self.assertEqual(info['stage_box'], [0,0,500,300])
             self.assertEqual(info['pointers'], 2)
             self.assertEqual(info['status'], 'diagnostic')
             with Image.open(folder/'scene_recovered.png') as image:
                 self.assertEqual(image.getpixel((20,110)), (255,0,0,255))
-                self.assertEqual(image.crop(info['stage_box']).tobytes(), stage.tobytes())
+                self.assertEqual(image.size,stage.size)
             self.assertFalse((folder/'scene_solution.png').exists())
             self.assertIsNone(recovered_view(stage,evidence,folder,visible,
                                             {**items,6:dict(label='Missing')}))

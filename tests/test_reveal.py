@@ -50,7 +50,12 @@ class RecoveryTests(unittest.TestCase):
         row=dict(kind='hidden_object',label='Test',status='rendered',encoded_bounds=[-20,0,-4,16])
         with tempfile.TemporaryDirectory() as tmp:
             result=target_evidence([(5,state(-20),self.tile,self.element)],{5:row},(16,16),Path(tmp))
-            self.assertEqual(result[0]['stage_box'],[20,0,36,16])
-            with Image.open(Path(tmp)/result[0]['file']) as image:
-                self.assertIsNone(image.crop(result[0]['stage_box']).getbbox())
-                self.assertEqual(image.getbbox(),(0,0,16,16))
+            self.assertEqual(result, [])
+            self.assertFalse(list(Path(tmp).iterdir()))
+
+    def test_offstage_requires_proven_disjoint_bounds(self):
+        from gardens.reveal import outside_stage
+        for box in [(-3,0,0,4),(0,-3,4,0),(16,0,20,4),(0,16,4,20)]:
+            self.assertTrue(outside_stage(box,(16,16)))
+        for box in [None,(-3,0,1,4),(15,15,20,20),(20,0,20,4),(20,0,float('inf'),4)]:
+            self.assertFalse(outside_stage(box,(16,16)))

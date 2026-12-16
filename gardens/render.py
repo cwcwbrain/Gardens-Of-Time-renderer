@@ -477,6 +477,20 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
         rows.append(record)
     if clues:
         insert_clues(clues, rows, drawables, state, items, sprite_bounds)
+    # Only a proven disjoint placement qualifies. Keep masks, partially
+    # visible sprites and unknown bounds subject to normal validation.
+    from .reveal import outside_stage
+    offstage = {row['object_id'] for row in rows
+                if row['status']=='rendered' and outside_stage(row.get('encoded_bounds'), size)}
+    offstage_keys = {items[oid]['manager_key'] for oid in offstage if oid in items}
+    if offstage:
+        rows = [row for row in rows if row['object_id'] not in offstage]
+        drawables = [entry for entry in drawables if entry[0] not in offstage]
+        items = {oid:item for oid,item in items.items() if oid not in offstage}
+        offstage_keys.difference_update(item['manager_key'] for item in items.values())
+        if not items:
+            issues.append('No hidden objects identified')
+    required_count = len(item_manager)-len(animation_keys)-len(offstage_keys)
     rowmap={r['object_id']:r for r in rows}
     for oid in items:
         if oid not in state: issues.append(f'Required hidden object {oid} is invisible at frame {frame}')
@@ -591,10 +605,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             threshold=visible.point([255 if v>=16 else 0 for v in range(256)])
             bbox=threshold.getbbox()
             if not bbox and oid in items:
-                bounds=rowmap[oid].get('encoded_bounds')
-                if bounds and (bounds[2]<=0 or bounds[3]<=0 or bounds[0]>=size[0] or bounds[1]>=size[1]):
-                    issues.append(f'Hidden object {oid} lies outside encoded stage: {bounds}')
-                else: issues.append(f'Hidden object {oid} has no visible pixels')
+                issues.append(f'Hidden object {oid} has no visible pixels')
             elif bbox:
                 rowmap[oid]['visible_bbox']=list(bbox)
                 rowmap[oid]['visible_pixels']=threshold.histogram()[255]
@@ -610,9 +621,9 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     yellow=Image.new('RGBA',size,(255,225,0,0));yellow.putalpha(highlights)
     solution=Image.alpha_composite(complete,yellow)
     if len(markers)!=len(items): issues.append('Solution marker count differs from identified hidden objects')
-    if len({item['manager_key'] for item in items.values()})+len(animation_keys)!=len(item_manager): issues.append('Not all Item Manager hidden objects were resolved')
+    if len({item['manager_key'] for item in items.values()})!=required_count: issues.append('Not all Item Manager hidden objects were resolved')
     manager_complete=(bool(items) and not item_binding_issues and len(markers)==len(items)
-                      and len({item['manager_key'] for item in items.values()})+len(animation_keys)==len(item_manager))
+                      and len({item['manager_key'] for item in items.values()})==required_count)
     highlights_differ = ImageChops.difference(complete,solution).convert('RGB').getbbox() is not None
     solution,solution_scene_box=annotate_solution(solution,markers)
     annotation_issues=validate_callouts(markers,solution.size,solution_scene_box)
@@ -663,7 +674,9 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             'item_binding_overrides':[item['binding_override'] for item in items.values() if 'binding_override' in item],
             'root_objects':len(tl.objects),'identified_hidden_objects':len(items),'solution_markers':len(markers),
             'item_manager_complete':manager_complete,'warnings':warnings,
-            'findable_item_manager_entries':len(item_manager)-len(animation_keys),
+            'findable_item_manager_entries':required_count,
+            'excluded_offstage_ids':sorted(offstage),
+            'excluded_offstage_entries':len(offstage_keys),
             'matched_item_manager_entries':len({item['manager_key'] for item in items.values()}),
             'empty_excluded_object_ids':sorted((set(items)|set(unresolved_names)|set(state))-set(empty_layers)),
             'empty_layer_ids':empty_layers,'empty_base_id':plate_id,
@@ -671,7 +684,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
             'empty_policy':('First full-stage background only' if plate_id is not None else
                             'Multipart fallback without clues, unverified named objects or scattered prop plates'),
             'unresolved_named_objects':unresolved_names,'extra_named_objects':unresolved_names,
-            'target_scope':'Every findable Item Manager entry must be matched and visible; extra named visuals are unmarked, nonblocking warnings',
+            'target_scope':'Every findable Item Manager entry except proven offstage placements must be matched and visible; extra named visuals are unmarked, nonblocking warnings',
             'inactive_at_snapshot':inactive,'excluded_gameplay_objects':excluded,'animation_metadata_keys':animation_keys,
             'atlases':[{'id':i,'texture':n,'dimensions':list(im.size)} for i,(n,im) in textures.items()],
             'duplicate_backgrounds':duplicate_backgrounds,'coverage':coverage,'issues':issues,'files':files,

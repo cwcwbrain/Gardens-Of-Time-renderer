@@ -405,6 +405,29 @@ class RealRenderTests(unittest.TestCase):
              Image.open(out/'scene_complete.png') as complete:
             self.assertIsNotNone(ImageChops.difference(empty,complete).crop(banana['visible_bbox']).getbbox(alpha_only=False))
 
+    def test_offstage_verified_object_leaves_target_scope(self):
+        from unittest.mock import patch
+        from gardens.render import load_scene
+        scene=load_scene(GIZA,with_context=True)
+        # Retain the real sprite and encoded name, but place it off stage in
+        # every decoded state to exercise the visibility gate.
+        for changes in scene[1].frames.values():
+            for change in changes:
+                if change['object_id']==143:
+                    a,b,c,d,_,_=change['matrix']
+                    change['matrix']=(a,b,c,d,-10000,-10000)
+        out=Path(self.temp.name)/'verified_offstage'
+        with patch('gardens.render.load_scene',return_value=scene):
+            report=render_bundle(GIZA,self.data,out)
+        self.assertEqual(report['status'],'validated_snapshot',report['issues'])
+        self.assertIn(143,report['excluded_offstage_ids'])
+        self.assertEqual(report['excluded_offstage_entries'],1)
+        self.assertEqual(report['findable_item_manager_entries'],67)
+        self.assertEqual(report['named_pointers'],67)
+        self.assertFalse(report['isolated_targets'])
+        for name in ('objects.json','solution_objects.json'):
+            self.assertNotIn(143,{r['object_id'] for r in json.loads((out/name).read_text())})
+
     def test_offstage_unverified_object_does_not_get_an_invented_pointer(self):
         from unittest.mock import patch
         from gardens.render import load_scene

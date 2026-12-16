@@ -76,10 +76,18 @@ def moving_unnamed(timeline, state, items):
     return sorted(changed)
 
 
-def target_evidence(entries, rows, size, directory):
-    """Keep original clue coordinates. Show offstage artwork on transparent margins."""
-    from .render import warp_sprite
+def outside_stage(bounds, size):
     import math
+    if not bounds or not all(map(math.isfinite, bounds)):
+        return False
+    x,y,right,bottom = bounds
+    return (x < right and y < bottom and
+            (right <= 0 or bottom <= 0 or x >= size[0] or y >= size[1]))
+
+
+def target_evidence(entries, rows, size, directory):
+    """Isolate covered artwork within the original stage."""
+    from .render import warp_sprite
     evidence = []
     for oid, state, tile, element in entries:
         if len(evidence) >= 8:
@@ -88,19 +96,15 @@ def target_evidence(entries, rows, size, directory):
         if (row['kind'] != 'hidden_object' or row.get('visible_pixels') or tile is None
                 or state['mask'] is not None or row['status'] != 'rendered'):
             continue
-        x,y,right,bottom = row['encoded_bounds']
-        left,top = min(0,math.floor(x)),min(0,math.floor(y))
-        w,h = max(size[0],math.ceil(right))-left,max(size[1],math.ceil(bottom))-top
-        if w*h > 4194304:
+        if outside_stage(row['encoded_bounds'], size):
             continue
-        matrix = compose((1,0,0,1,-left,-top),state['matrix'])
-        clue = warp_sprite(tile,element,dict(state,matrix=matrix),(w,h))
+        clue = warp_sprite(tile,element,state,size)
         if not clue.getbbox():
             continue
         path = directory / f'target_{oid}.png'
         clue.save(path)
         evidence.append(dict(object_id=oid, label=row['label'], file=path.name,
-                             stage_box=[-left,-top,size[0]-left,size[1]-top],
+                             stage_box=[0,0,*size],
                              encoded_bounds=row['encoded_bounds'], isolated=True))
     return evidence
 
@@ -111,7 +115,7 @@ def reveal_sheet(complete, evidence, directory):
     from .annotations import visible_anchor, annotate_solution, validate_callouts
 
     path = directory/'scene_reveal.png'
-    if not evidence:
+    if not evidence or any(list(e['stage_box']) != [0,0,*complete.size] for e in evidence):
         return None
     # Scaled copies would obscure the distinction between stage and margins.
     left = max(e['stage_box'][0] for e in evidence) + 32
@@ -165,6 +169,8 @@ def recovered_view(complete, evidence, directory, visible, items):
     from .annotations import visible_anchor, annotate_solution, validate_callouts
     from .render import _highlight_clue
 
+    if any(list(e['stage_box']) != [0,0,*complete.size] for e in evidence):
+        return None
     ids = {entry['object_id'] for entry in evidence}
     if not ids or ids.intersection(visible) or ids.union(visible) != set(items):
         return None

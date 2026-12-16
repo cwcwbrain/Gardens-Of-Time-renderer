@@ -81,7 +81,5 @@ class TargetedRecheckTests(unittest.TestCase):
             evidence = [dict(file='target_1.png', label='Test', object_id=1,
                              stage_box=[50,0,450,200])]
             name = reveal_sheet(stage, evidence, folder)
-            self.assertEqual(name, 'scene_reveal.png')
-            self.assertEqual(stage.getpixel((0, 0)), (0, 0, 128, 255))
-            with Image.open(folder/name) as sheet:
-                self.assertGreater(sheet.width, 450)
+            self.assertIsNone(name)
+            self.assertFalse((folder/'scene_reveal.png').exists())
