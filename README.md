@@ -1002,3 +1002,16 @@ python gardens_renderer.py --scenes data\standalone_nine.csv --scene GatewayToIn
 The catalogue checked for this list had no exact standalone matches for
 AttacheCase, PoolHall or BarkhorStreet. Their FTD1 entries remain in the
 default chronology. VictorianAttacheCase has its own ID.
+
+## Barkhor Street single view
+
+```cmd
+python barkhor_street.py --output "%USERPROFILE%\GOT"
+```
+
+Writes scene_empty.png, scene_furnished.png and source.json under
+misc/BarkhorStreet. This artwork-only export uses one 640 × 758 group
+from the hash-checked BarkhorStreetFTD1 bundle. The background uses only
+the base plate. The furnished view includes the group's placed sprites.
+No ordinary target list or solution is verified. For offline use add
+`--bundle PATH` pointing to the same bundle.
