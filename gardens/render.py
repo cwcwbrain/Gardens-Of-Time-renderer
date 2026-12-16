@@ -580,6 +580,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
         else:
             issues.append('No named background placement was found')
     transmittance=Image.new('L',size,255); highlights=Image.new('L',size)
+    visible_clues = {}
     markers=[];used_anchors=[]
     for entry in reversed(ordered):
         oid=entry[0]
@@ -598,6 +599,7 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
                 rowmap[oid]['visible_bbox']=list(bbox)
                 rowmap[oid]['visible_pixels']=threshold.histogram()[255]
                 if oid in items:
+                    visible_clues[oid] = visible.crop(bbox), bbox[:2]
                     anchor=visible_anchor(threshold,avoid=used_anchors)
                     used_anchors.append(anchor)
                     markers.append({'object_id':oid,**items[oid],'label_source':'item_manager','label_verified':True,
@@ -637,10 +639,13 @@ def render_bundle(bundle, item_manager, output, frame=None, *, experimental_mode
     files=[]
     for name,image in [('scene_empty.png',empty),('scene_complete.png',complete),('scene_solution.png',solution)]:
         path=destination/name;tmp=path.with_suffix('.tmp');image.save(tmp,format='PNG');tmp.replace(path);files.append(str(path))
-    from .reveal import target_evidence, reveal_sheet
+    from .reveal import target_evidence, reveal_sheet, recovered_view
     evidence = target_evidence(ordered,rowmap,size,destination) if not valid and not experimental_mode else []
     from .nested_pose import POSE_SELECTION_VERSION
-    report={'reveal_sheet':reveal_sheet(complete,evidence,destination),'isolated_targets':evidence,'diagnostic_omissions':diagnostic_ids,
+    recovered = None
+    if evidence and not item_binding_issues and selection is None and not static_diagnostic:
+        recovered = recovered_view(complete, evidence, destination, visible_clues, items)
+    report={'recovered_view':recovered,'reveal_sheet':reveal_sheet(complete,evidence,destination),'isolated_targets':evidence,'diagnostic_omissions':diagnostic_ids,
             'experimental_mode':experimental_mode,'status':'validated_snapshot' if valid else 'incomplete','scene_dimensions':list(size),
             'solution_dimensions':list(solution.size),'solution_scene_box':solution_scene_box,'named_pointers':len(markers),'nested_snapshot_instances':nested.audit,
             'unverified_named_pointers':0,'total_named_pointers':len(markers),

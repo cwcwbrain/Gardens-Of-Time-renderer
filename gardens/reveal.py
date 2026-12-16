@@ -157,3 +157,80 @@ def reveal_sheet(complete, evidence, directory):
     sheet.save(tmp, format='PNG')
     tmp.replace(path)
     return path.name
+
+
+def recovered_view(complete, evidence, directory, visible, items):
+    """Build a separate all-clue study view. Keep native validation unchanged."""
+    from PIL import Image, ImageDraw
+    from .annotations import visible_anchor, annotate_solution, validate_callouts
+    from .render import _highlight_clue
+
+    ids = {entry['object_id'] for entry in evidence}
+    if not ids or ids.intersection(visible) or ids.union(visible) != set(items):
+        return None
+    left = max(e['stage_box'][0] for e in evidence)
+    top = max(e['stage_box'][1] for e in evidence)
+    right, bottom = left + complete.width, top + complete.height
+    layers = []
+    for entry in evidence:
+        with Image.open(directory/entry['file']) as image:
+            x, y = entry['stage_box'][:2]
+            pos = left-x, top-y
+            right = max(right, pos[0]+image.width)
+            bottom = max(bottom, pos[1]+image.height)
+            if right*bottom > 6000000:
+                return None
+            layers.append((entry['object_id'], image.copy(), pos))
+    canvas = Image.new('RGBA', (right,bottom))
+    canvas.alpha_composite(complete, (left,top))
+    for _, image, pos in layers:
+        canvas.alpha_composite(image, pos)
+
+    # The exposed layers may cover earlier clues. Recompute every marker
+    # from its remaining pixels, retaining the original stage origin.
+    remaining = Image.new('L', canvas.size, 255)
+    highlights = Image.new('L', canvas.size)
+    markers, anchors = [], []
+    def mark(oid, alpha, pos):
+        box = (*pos, pos[0]+alpha.width, pos[1]+alpha.height)
+        exposed = ImageChops.multiply(alpha, remaining.crop(box))
+        mask = Image.new('L', canvas.size)
+        mask.paste(exposed.point([255 if i >= 16 else 0 for i in range(256)]), pos)
+        bbox = mask.getbbox()
+        if not bbox:
+            raise ValueError('Clue covered in recovery view')
+        anchor = visible_anchor(mask, avoid=anchors)
+        anchors.append(anchor)
+        markers.append(dict(object_id=oid, label=items[oid]['label'], bbox=list(bbox),
+                            anchor=anchor, anchor_alpha=exposed.getpixel(
+                                (anchor[0]-pos[0], anchor[1]-pos[1]))))
+        _highlight_clue(highlights, mask, bbox)
+
+    try:
+        for oid, image, pos in reversed(layers):
+            alpha = image.getchannel('A')
+            mark(oid, alpha, pos)
+            box = (*pos, pos[0]+alpha.width, pos[1]+alpha.height)
+            remaining.paste(ImageChops.multiply(remaining.crop(box), ImageChops.invert(alpha)), pos)
+        for oid, (alpha, origin) in visible.items():
+            mark(oid, alpha, (left+origin[0], top+origin[1]))
+        base = Image.new('RGBA', canvas.size, (43,51,63,255))
+        base.alpha_composite(canvas)
+        if canvas.size != complete.size:
+            ImageDraw.Draw(base).rectangle((left,top,left+complete.width-1,top+complete.height-1),
+                                           outline='#ffe484')
+        glow = Image.new('RGBA', canvas.size, (255,225,0,0))
+        glow.putalpha(highlights)
+        solution, scene_box = annotate_solution(Image.alpha_composite(base, glow), markers)
+        if validate_callouts(markers, solution.size, scene_box):
+            return None
+    except ValueError:
+        return None
+    for name, image in [('scene_recovered.png', canvas), ('scene_recovered_solution.png', solution)]:
+        path = directory/name
+        tmp = path.with_suffix('.tmp')
+        image.save(tmp, format='PNG')
+        tmp.replace(path)
+    return dict(status='diagnostic', stage_box=[left, top, left+complete.width, top+complete.height],
+                exposed_ids=sorted(ids), pointers=len(markers), solution_scene_box=scene_box,
+                files=['scene_recovered.png','scene_recovered_solution.png'])

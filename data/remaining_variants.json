@@ -1,0 +1,226 @@
+[
+  {
+    "scene_id": "DaVinciStudioRedux1",
+    "variant": "0bfa07cd81365ec7",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/davincistudioredux1_assets_all_aeb56b1e5353ede2b7b3cf90aa670604.bundle",
+    "bundle_sha256": "cccc56dbdc8a7544b6afebc8452eb74fc24cee61904e6603960cba75ad6eb136",
+    "manager_sha256": "78fc6cf7e0cab4974e7a83100ad1c3b724d8e9a13d214d80f8734b7d85a86db9",
+    "reference": false
+  },
+  {
+    "scene_id": "DaVinciStudioRedux1",
+    "variant": "98e9db7c3aeda027",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/davincistudioredux1_assets_all_18843bf3376ebfb51e3e965508e48056.bundle",
+    "bundle_sha256": "d67919297b4996ecedab47fbdd010d63a9387cef9afa9c1964621ee7c4c36f89",
+    "manager_sha256": "78fc6cf7e0cab4974e7a83100ad1c3b724d8e9a13d214d80f8734b7d85a86db9",
+    "reference": true
+  },
+  {
+    "scene_id": "PirateTavern",
+    "variant": "7fa1791f70f14ded",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/piratetavern_assets_all_3f84f1837a345ac5d8b65ef735070fdc.bundle",
+    "bundle_sha256": "3143146e2afb5bbae08bc364e1645b54d849ab22a4a60a52da3a4eeb86016be5",
+    "manager_sha256": "7b7678e1deefdbdea2a9ee17de306d88a0da4707a9013f7e0659f6391575b9eb",
+    "reference": false
+  },
+  {
+    "scene_id": "FashionShowBackstage",
+    "variant": "ed903199d5c66d3a",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/fashionshowbackstage_assets_all_8642516afb6344cbb93a247ef89d4bb0.bundle",
+    "bundle_sha256": "e771c2ee83f8bb53bffd071a555aae41430edf7d9f39fda9fcb4693ed65e2442",
+    "manager_sha256": "41a1acca44cbec1d96b8b5774f7cf8faa7aaab17ac7c03de4eb84b7d5e05feac",
+    "reference": false
+  },
+  {
+    "scene_id": "ArtandCraftsDay",
+    "variant": "55e21043f564df1b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/artandcraftsday_assets_all_982325538f751275313dc81ebbeebdc6.bundle",
+    "bundle_sha256": "cf38bc1796a83e957a5316a646a967e17d44b21eac1582c61e698788e36e2036",
+    "manager_sha256": "b7eb9920d7bd17bdef9147235fc00ac2275841b676e85ffb0b12bfd28621abf8",
+    "reference": false
+  },
+  {
+    "scene_id": "CruiseBegins",
+    "variant": "49214b787240039b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/cruisebegins_assets_all_0702e8bfc92b3d9f8ba5601ba3d643ec.bundle",
+    "bundle_sha256": "b16257b9977f5b29119b1633436af29c97f4cf0ae8b65d69001246017afc7118",
+    "manager_sha256": "139272951de3f8e5023816e1b82a858ec799fb869bab85a1dc1a4a6db14a60ce",
+    "reference": false
+  },
+  {
+    "scene_id": "IslandSafari",
+    "variant": "2ccfd44214742ab8",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/islandsafari_assets_all_ab4157c80f97f7f111a5ddb780e6db35.bundle",
+    "bundle_sha256": "3ca346b00ed12a9147097a4565548245da806eb20cb578424206789c9c37658d",
+    "manager_sha256": "5a41b65975a65c9891e14e805edc58cf7b0500848bae82eb30bd3fd2f38a150a",
+    "reference": false
+  },
+  {
+    "scene_id": "PikePlaceMarket",
+    "variant": "ebd81d4260a55a35",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/pikeplacemarket_assets_all_cf941516858ab0382e823f3fc22a5a14.bundle",
+    "bundle_sha256": "a1c108b3da04057b1ac78bd1337c58008c8a05b59e23074e0d7e853db12dc9d8",
+    "manager_sha256": "1a22aa51e3b1a87a37d8694fdfc2003715ecd030fe20309946bbe361ab308c74",
+    "reference": false
+  },
+  {
+    "scene_id": "SkagitValleyTulips",
+    "variant": "cbaa378f0b32f35b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/skagitvalleytulips_assets_all_4da7d585dd76961164eb06e9f22782c6.bundle",
+    "bundle_sha256": "458a66df7f33fd41db2abec6fde3b331943c63e7c6f1eef7038bf786789b70fc",
+    "manager_sha256": "120c794b8e7611736466e89b915b58ae68eb282ad4b3b549507fc99285920bae",
+    "reference": false
+  },
+  {
+    "scene_id": "MachuPicchuLlamas",
+    "variant": "365170f2e292cc87",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/machupicchullamas_assets_all_933a7c3807bbbefcfe65f619216c1e8f.bundle",
+    "bundle_sha256": "68354e3d9aa7103c131674314700fe3796d491e0987ca94934751cae03588cf6",
+    "manager_sha256": "4c338aaa8f73f8af85764506d9f6798f3343a1540c44a60cbc0a1b3a7ded7d73",
+    "reference": false
+  },
+  {
+    "scene_id": "CamelDance",
+    "variant": "3ea9e3f886c26150",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/cameldance_assets_all_b5b7ef1ffa42abd2178e500ebed71426.bundle",
+    "bundle_sha256": "f071dfe26c7ceaae5c9d6c7b838f7fbbb1d1a50f873021d6704059bb2b997a77",
+    "manager_sha256": "178e0d1dbcbee4b1b2215e5b61430a80b8b503ec1d37fd1bf3722d4b9cb3bfcd",
+    "reference": false
+  },
+  {
+    "scene_id": "TheLeadActress",
+    "variant": "db2a4cc7db2eeb94",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/theleadactress_assets_all_d8b3c49a90db6e1e5ca34ea2688b562f.bundle",
+    "bundle_sha256": "e7c5a6f79b156fb0db3d268088cc64e39eb1c3c8acdcbe10b8578d05afa2c5df",
+    "manager_sha256": "f29bfedd08182eb9fd5fd1230eb99fb17454033bf0e9fde9124745a42083d898",
+    "reference": false
+  },
+  {
+    "scene_id": "TheLeadActress",
+    "variant": "952da8b0abda6370",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/theleadactress_assets_all_8b1ceca6141badf33c38cb35f7c5714b.bundle",
+    "bundle_sha256": "901c29926b0cda75ca2c514d589e9b7cb8321fda11640032ec5b2eefd00ab864",
+    "manager_sha256": "f29bfedd08182eb9fd5fd1230eb99fb17454033bf0e9fde9124745a42083d898",
+    "reference": false
+  },
+  {
+    "scene_id": "FoodandFriends",
+    "variant": "4a26d589bb253b08",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/foodandfriends_assets_all_be22200923182bc0047934a0da2ffa78.bundle",
+    "bundle_sha256": "e0939b1fc292b0b7773384a52b4624ff734c7d7321af72480445b595eefdf10a",
+    "manager_sha256": "5ecd3c3a4d128c957d52388c7be754a14f7ef8b1da4c3b47af211dd8fe580f0f",
+    "reference": false
+  },
+  {
+    "scene_id": "VermanesGarden",
+    "variant": "5a31008e27c4e6bb",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/vermanesgarden_assets_all_18f8b0e10af1baa2c4f87cb1075508a7.bundle",
+    "bundle_sha256": "a9b68a1db9af95c21ad534c59beb3e1561d3cc8f155c85d1b9dd486bde4d7c4c",
+    "manager_sha256": "14a28156b88ade5b24309ccaf066aafa0f9dc66db425ab5d8f6a264fa3c4b9ad",
+    "reference": false
+  },
+  {
+    "scene_id": "RoyalDinner",
+    "variant": "031eae19e50d7d5e",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/royaldinner_assets_all_75822e36b420694538101a87d92d121b.bundle",
+    "bundle_sha256": "3746dba1a2893ee46e9cefadcd4d427007db0d93c9afcacbde11d69857b8c44a",
+    "manager_sha256": "e97b50d9a26915fee6abd19e2fc462d242b6f469b94d0b4b09d9f03401aeee7e",
+    "reference": false
+  },
+  {
+    "scene_id": "HotelArrival",
+    "variant": "596e057862f3d837",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/hotelarrival_assets_all_a1078efc2fa92b1d592dc628940790a2.bundle",
+    "bundle_sha256": "ac495a6efa370e6ecae977228c3dbcf7d4c7d3743fb5d4e8e2e7e63b1f4d55dc",
+    "manager_sha256": "dae2fccf6bab284ce548cba0e51311f71f5989269d9724acb580fd9e5df094e7",
+    "reference": false
+  },
+  {
+    "scene_id": "ch277MysoreMysorePalaceGrounds",
+    "variant": "57819c8b3944c7f7",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch277mysoremysorepalacegrounds_assets_all_edf5576f0ed74c631d8681154f57d55b.bundle",
+    "bundle_sha256": "ac4ead9227765459addc1c9143b0e9b895a84ed80e1815d2a34c1102b679b4fc",
+    "manager_sha256": "8c3378016d72ad7f47b9c866243c59ab6d534695e81f40a7569645dcfd51c9ed",
+    "reference": false
+  },
+  {
+    "scene_id": "ch295MardiGras2018MardiGrasFloats",
+    "variant": "8c8d7ecd36005906",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch295mardigras2018mardigrasfloats_assets_all_fb00ece4c715861042edd545788c976a.bundle",
+    "bundle_sha256": "0eed3f861de0e738bd4063e5868ab28464bd6090395542cf6c472a15afdc6023",
+    "manager_sha256": "6941a77b30adea07dd41d4d9ec9784c4c3458dd12032dff342a27002ec296b1a",
+    "reference": false
+  },
+  {
+    "scene_id": "ch298CarnivalDayBumperCars",
+    "variant": "90fc31a043accebf",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch298carnivaldaybumpercars_assets_all_516fbae8d2fcbcae0e82dfa5a0af0407.bundle",
+    "bundle_sha256": "113d66e84020ca217de1ee73ca222939ebf43975c441a396e8421f7a8c1c481c",
+    "manager_sha256": "f66aa7478bc2bde8670d48f758692e81eb9c9ec84269714d33754ed607b107c3",
+    "reference": false
+  },
+  {
+    "scene_id": "ch319HollywoodTheWalkofFame",
+    "variant": "95b8e8d6fe3305dc",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch319hollywoodthewalkoffame_assets_all_28ff5f7aecd8b6ca5d147f500ecc8931.bundle",
+    "bundle_sha256": "64caeddfb6c26f46fd7e429b5666de6a309bc640d5dad6fca28049493f6dd314",
+    "manager_sha256": "fc813381ad87ae7d18afb7f534a20f65f2b05480dff9ae664d401a3a24147246",
+    "reference": false
+  },
+  {
+    "scene_id": "ch441SkiingintheMountainsICECastlePark",
+    "variant": "d19c92beaf981612",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch441skiinginthemountainsicecastlepark_assets_all_5621bb2f62f9a9b75572e4b115555106.bundle",
+    "bundle_sha256": "54b883739543ba6f87da68c3f86f275b3c3062daccc9f18e75478ec4a85f40ff",
+    "manager_sha256": "8eae8005f7a6dce6e8dc6272063baf5e57609232164d0d044cde15c3e58bdf28",
+    "reference": false
+  },
+  {
+    "scene_id": "ch441SkiingintheMountainsICECastlePark",
+    "variant": "f8a77ea08e83d1e9",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch441skiinginthemountainsicecastlepark_assets_all_ccc63a758d4e15783294e2a659c38794.bundle",
+    "bundle_sha256": "4e69550eefde2f8233525f0571fca0a995c6e84cac89ce83eb6a636f655c2acc",
+    "manager_sha256": "8eae8005f7a6dce6e8dc6272063baf5e57609232164d0d044cde15c3e58bdf28",
+    "reference": false
+  },
+  {
+    "scene_id": "ch471FindingNataliesUncleintheCityofGoldMinistryQuarters",
+    "variant": "a8f1cd6781113cab",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch471findingnataliesuncleinthecityofgoldministryquarters_assets_all_96e810215fb95a1d53f079edb7d3db69.bundle",
+    "bundle_sha256": "40308cc4841378c5f46acba1f8190763e0d6487dc30fef5a4100c96138c60b86",
+    "manager_sha256": "58822037602c21404eaad0f147d477090048b20e9bbe8e68a648cee82b6a570e",
+    "reference": false
+  },
+  {
+    "scene_id": "ch485TheHeadlessHorsemansVisitEerieSurroundings",
+    "variant": "063c81cb09eb7583",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch485theheadlesshorsemansvisiteeriesurroundings_assets_all_49b9fb637ac9815d066b275bdc101b73.bundle",
+    "bundle_sha256": "f1830ceb3abc9a2e11ed4d6918f39563764d4aae63482963aef2eeda4f079702",
+    "manager_sha256": "e001181cf389840ceeb53c08f0d93a0ef66294088451ef2736062e1c3b1c25fa",
+    "reference": false
+  },
+  {
+    "scene_id": "ch499TessasTroublingTimesASpecialVisit",
+    "variant": "bfdfa26e62688700",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch499tessastroublingtimesaspecialvisit_assets_all_88729e5608be228e5d8e8ebf97cadfc9.bundle",
+    "bundle_sha256": "d6bf43889631a80ebcb799b9fdf018bdc2dc9344b39555cd136d52bf9bfbcb80",
+    "manager_sha256": "14e914c208e2cb9bd3e5ee2fccc13f359360619d8197310b503c6e8392a36781",
+    "reference": false
+  },
+  {
+    "scene_id": "PuppetTheater",
+    "variant": "a1e180f63804974b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/puppettheater_assets_all_20bb91860d2fac10c4b9e6f654d16aa1.bundle",
+    "bundle_sha256": "225a15ecac05688ae2352147b46dcc1242517bcbf9aa3e5444553649609dbbc3",
+    "manager_sha256": "74ef033a0dadfa6830ad98933b0aa5aa507669bb0ff7a94dd87d0d5b95eda712",
+    "reference": false
+  },
+  {
+    "scene_id": "LunarLanding",
+    "variant": "74212ea3fdf3a7dc",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/lunarlanding_assets_all_e89d7ea233ec3628fa6ee2bb67d06438.bundle",
+    "bundle_sha256": "e8abcce777e3752d501ee517e7f5129fb28a15629949ef7b6395ae78210ee391",
+    "manager_sha256": "1352b3b074e997aa68ac25a82a4576b8f27fc3fbd0e464da043986c4ba9e4f04",
+    "reference": false
+  }
+]

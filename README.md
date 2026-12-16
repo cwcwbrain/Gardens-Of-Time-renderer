@@ -1072,3 +1072,54 @@ reads data only, never executes Flash code, and checks the bundle, Item
 Manager and SWF against [reviewed source hashes](data/legacy_clues.json).
 These previews cannot certify runtime visibility and are excluded from
 the pass count. They do not update your ordinary checkpoint.
+
+## Recover the remaining 24 scenes and the partial DaVinci variant
+
+Run this from the extracted renderer folder in Windows Command Prompt.
+
+```cmd
+python recover_remaining.py --output "%USERPROFILE%\GOT"
+```
+
+This selects the 27 incomplete variants from the 133-scene recheck and one
+working DaVinci Studio reference. It downloads the reviewed sources and
+writes only to `%USERPROFILE%\GOT\misc\Remaining`. The chapter checkpoint,
+main renders and named exports stay separate. Repeat runs reuse verified
+downloads and render the selected variants again. No Flash code executes.
+
+Open `all.csv` for the status, pointer count, required entry count, relative
+solution path and issues for each variant. Incomplete or failed results give
+a nonzero exit status. Each variant keeps its own directory. To select
+just one scene and write a separate CSV named for its ID, run for example
+
+```cmd
+python recover_remaining.py --scene FashionShowBackstage --output "%USERPROFILE%\GOT"
+```
+
+### Which files to open
+
+* **Reveal preview**. Open `incomplete/scene_recovered.png` and
+  `incomplete/scene_recovered_solution.png`. Objects are exposed over their
+  original occluders or displayed in extra margins at their encoded positions.
+  The expanded solution marks the stage boundary in gold. The renderer checks
+  every pointer against the recomputed visible pixels. The ordinary complete
+  and solution images remain available for comparison.
+* **Legacy or alternate preview**. Open `incomplete/scene_complete.png` and
+  `incomplete/scene_solution.png`. The report identifies imported sprites in
+  objects.json by negative IDs. Alternate clues come from the game’s separate
+  comparison scenes. Their placement is checked against two shared native
+  objects and the layer order, including a 640-pixel panel offset for the
+  Mysore scene. Only the ordinary scene's Item Manager supplies labels.
+  To run just the three alternate previews into `misc/Alternate`, use
+  `python recover_legacy.py --alternate --output "%USERPROFILE%\GOT"`.
+* **Native**. Only verified, visible targets are marked. Check the issues
+  column for clues without an established placement.
+* **Reference**. The incomplete DaVinci Studio prefab has a null GAF reference
+  and no texture. The separate working variant has 65 pointers and its own ID.
+  Its pass does not replace the missing source.
+
+A full pointer count in a preview means all listed entries could be illustrated.
+It cannot establish that gameplay showed those objects at the same time.
+All original failures remain visible in the [native recheck](docs/validation/recheck_133.csv).
+
+See the [recovery results](docs/validation/remaining_recovery.csv) for each variant’s label count, missing clues and solution path.

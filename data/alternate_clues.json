@@ -1,0 +1,362 @@
+{
+  "FoodandFriends": {
+    "variant": "4a26d589bb253b08",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/foodandfriends_assets_all_be22200923182bc0047934a0da2ffa78.bundle",
+    "bundle_sha256": "e0939b1fc292b0b7773384a52b4624ff734c7d7321af72480445b595eefdf10a",
+    "swf_sha256": "1a63eb196b830d76e5077776bd58d7df42bbf2a903a0111970258bffbc48bc31",
+    "manager_sha256": "5ecd3c3a4d128c957d52388c7be754a14f7ef8b1da4c3b47af211dd8fe580f0f",
+    "sprites": [
+      {
+        "name": "fleurdelis",
+        "sprite": 88,
+        "position": [
+          460.0,
+          124.0
+        ],
+        "before": "pigeon",
+        "after": "dove",
+        "tag": "263b0058001e8fc04d80666c65757264656c697300",
+        "initially_hidden": false,
+        "bitmap_offset": 382443,
+        "bitmap_length": 1563,
+        "size": [
+          42,
+          44
+        ],
+        "anchors": [
+          {
+            "tag": "26390055001e2b2182e0706967656f6e00",
+            "name": "pigeon",
+            "position": [
+              138.0,
+              619.0
+            ],
+            "sprite": 85,
+            "initially_hidden": false
+          },
+          {
+            "tag": "263d005b001a64062200646f766500",
+            "name": "dove",
+            "position": [
+              80.0,
+              157.0
+            ],
+            "sprite": 91,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "FoodandFriendsFTD1"
+      },
+      {
+        "name": "clubsymbol",
+        "sprite": 97,
+        "position": [
+          163.0,
+          107.0
+        ],
+        "before": "printedyellowflower",
+        "after": "wateringcan",
+        "tag": "26410061001acbc42e00636c756273796d626f6c00",
+        "initially_hidden": false,
+        "bitmap_offset": 387680,
+        "bitmap_length": 1721,
+        "size": [
+          47,
+          44
+        ],
+        "anchors": [
+          {
+            "tag": "263f005e001e889127a07072696e74656479656c6c6f77666c6f77657200",
+            "name": "printedyellowflower",
+            "position": [
+              437.0,
+              473.0
+            ],
+            "sprite": 94,
+            "initially_hidden": false
+          },
+          {
+            "tag": "26450067001e20d12c007761746572696e6763616e00",
+            "name": "wateringcan",
+            "position": [
+              105.0,
+              480.0
+            ],
+            "sprite": 103,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "FoodandFriendsFTD1"
+      }
+    ],
+    "alternate_source": "FoodandFriendsFTD1"
+  },
+  "ch277MysoreMysorePalaceGrounds": {
+    "variant": "57819c8b3944c7f7",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/ch277mysoremysorepalacegrounds_assets_all_edf5576f0ed74c631d8681154f57d55b.bundle",
+    "bundle_sha256": "ac4ead9227765459addc1c9143b0e9b895a84ed80e1815d2a34c1102b679b4fc",
+    "swf_sha256": "21f683eddbf739042936b575ecd763ed1b19af7f03e08b6f0b47162969bd4a14",
+    "manager_sha256": "8c3378016d72ad7f47b9c866243c59ab6d534695e81f40a7569645dcfd51c9ed",
+    "sprites": [
+      {
+        "name": "redrose",
+        "sprite": 67,
+        "position": [
+          572.0,
+          413.0
+        ],
+        "before": "balloons",
+        "after": "lionface",
+        "tag": "262d0043001eb2c10220726564726f736500",
+        "initially_hidden": false,
+        "bitmap_offset": 382958,
+        "bitmap_length": 1687,
+        "size": [
+          47,
+          41
+        ],
+        "panel_x": -640,
+        "anchors": [
+          {
+            "tag": "262b0040001cffa2e40062616c6c6f6f6e7300",
+            "name": "balloons",
+            "position": [
+              409.0,
+              296.0
+            ],
+            "sprite": 64,
+            "initially_hidden": false
+          },
+          {
+            "tag": "26310049001ad48794006c696f6e6661636500",
+            "name": "lionface",
+            "position": [
+              170.0,
+              194.0
+            ],
+            "sprite": 73,
+            "initially_hidden": false
+          }
+        ],
+        "behind": "bg_03",
+        "alternate_source": "ch517ATimeTravelerwithaMessageMysorePalaceGroundsFTD1"
+      }
+    ],
+    "alternate_source": "ch517ATimeTravelerwithaMessageMysorePalaceGroundsFTD1"
+  },
+  "PuppetTheater": {
+    "variant": "a1e180f63804974b",
+    "bundle_url": "https://prod-cdn-assets.gardensoftime-cloud.net/ho/puppettheater_assets_all_20bb91860d2fac10c4b9e6f654d16aa1.bundle",
+    "bundle_sha256": "225a15ecac05688ae2352147b46dcc1242517bcbf9aa3e5444553649609dbbc3",
+    "swf_sha256": "06a26060f1ac4e76f2ef4a1c0f583a30fc497314103064a381fb45d2c4c1bb73",
+    "manager_sha256": "74ef033a0dadfa6830ad98933b0aa5aa507669bb0ff7a94dd87d0d5b95eda712",
+    "sprites": [
+      {
+        "name": "tongue",
+        "sprite": 54,
+        "position": [
+          849.0,
+          91.0
+        ],
+        "before": "sword",
+        "after": "jokerhat",
+        "tag": "26230036002084a80e38746f6e67756500",
+        "initially_hidden": false,
+        "bitmap_offset": 203813,
+        "bitmap_length": 859,
+        "size": [
+          25,
+          26
+        ],
+        "anchors": [
+          {
+            "tag": "261d002d001ed520690073776f726400",
+            "name": "sword",
+            "position": [
+              682.0,
+              168.0
+            ],
+            "sprite": 45,
+            "initially_hidden": false
+          },
+          {
+            "tag": "2625003900208d183e086a6f6b657268617400",
+            "name": "jokerhat",
+            "position": [
+              903.0,
+              397.0
+            ],
+            "sprite": 57,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "PuppetTheaterFTD1"
+      },
+      {
+        "name": "pencil",
+        "sprite": 60,
+        "position": [
+          673.0,
+          429.0
+        ],
+        "before": "jokerhat",
+        "after": "flower",
+        "tag": "2627003c001ed2510c2070656e63696c00",
+        "initially_hidden": false,
+        "bitmap_offset": 207200,
+        "bitmap_length": 1345,
+        "size": [
+          62,
+          52
+        ],
+        "anchors": [
+          {
+            "tag": "2625003900208d183e086a6f6b657268617400",
+            "name": "jokerhat",
+            "position": [
+              903.0,
+              397.0
+            ],
+            "sprite": 57,
+            "initially_hidden": false
+          },
+          {
+            "tag": "262d0045001efb409100666c6f77657200",
+            "name": "flower",
+            "position": [
+              804.0,
+              232.0
+            ],
+            "sprite": 69,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "PuppetTheaterFTD1"
+      },
+      {
+        "name": "bunnyears",
+        "sprite": 63,
+        "position": [
+          711.0,
+          138.0
+        ],
+        "before": "jokerhat",
+        "after": "flower",
+        "tag": "2629003f001ede30564062756e6e796561727300",
+        "initially_hidden": false,
+        "bitmap_offset": 208636,
+        "bitmap_length": 1663,
+        "size": [
+          52,
+          39
+        ],
+        "anchors": [
+          {
+            "tag": "2625003900208d183e086a6f6b657268617400",
+            "name": "jokerhat",
+            "position": [
+              903.0,
+              397.0
+            ],
+            "sprite": 57,
+            "initially_hidden": false
+          },
+          {
+            "tag": "262d0045001efb409100666c6f77657200",
+            "name": "flower",
+            "position": [
+              804.0,
+              232.0
+            ],
+            "sprite": 69,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "PuppetTheaterFTD1"
+      },
+      {
+        "name": "eyeballs",
+        "sprite": 66,
+        "position": [
+          811.0,
+          67.0
+        ],
+        "before": "jokerhat",
+        "after": "flower",
+        "tag": "262b0042001efd7029e065796562616c6c7300",
+        "initially_hidden": false,
+        "bitmap_offset": 210396,
+        "bitmap_length": 835,
+        "size": [
+          38,
+          18
+        ],
+        "anchors": [
+          {
+            "tag": "2625003900208d183e086a6f6b657268617400",
+            "name": "jokerhat",
+            "position": [
+              903.0,
+              397.0
+            ],
+            "sprite": 57,
+            "initially_hidden": false
+          },
+          {
+            "tag": "262d0045001efb409100666c6f77657200",
+            "name": "flower",
+            "position": [
+              804.0,
+              232.0
+            ],
+            "sprite": 69,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "PuppetTheaterFTD1"
+      },
+      {
+        "name": "hornhat",
+        "sprite": 96,
+        "position": [
+          981.0,
+          148.0
+        ],
+        "before": "dice",
+        "after": "fork",
+        "tag": "263f0060002099481720686f726e68617400",
+        "initially_hidden": false,
+        "bitmap_offset": 241418,
+        "bitmap_length": 1319,
+        "size": [
+          43,
+          31
+        ],
+        "anchors": [
+          {
+            "tag": "263d005d002098805e606469636500",
+            "name": "dice",
+            "position": [
+              976.0,
+              604.0
+            ],
+            "sprite": 93,
+            "initially_hidden": false
+          },
+          {
+            "tag": "26410063002084303980666f726b00",
+            "name": "fork",
+            "position": [
+              846.0,
+              368.0
+            ],
+            "sprite": 99,
+            "initially_hidden": false
+          }
+        ],
+        "alternate_source": "PuppetTheaterFTD1"
+      }
+    ],
+    "alternate_source": "PuppetTheaterFTD1"
+  }
+}
