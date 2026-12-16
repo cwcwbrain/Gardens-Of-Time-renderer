@@ -36,7 +36,7 @@ class BlitzTests(unittest.TestCase):
 
     def test_plan_is_separate_and_does_not_render(self):
         data=dict(status='available',entries=blitz_roster(self.tree,self.titles),provenance={})
-        with tempfile.TemporaryDirectory() as tmp, patch('gardens.blitz.catalogue_sources',return_value={}), \
+        with tempfile.TemporaryDirectory() as tmp, patch('gardens.blitz.catalogue_sources',return_value={'config_path':'config'}), \
                 patch('gardens.blitz.load_official_names',return_value=data), \
                 patch('gardens.blitz.execute_job',side_effect=AssertionError),contextlib.redirect_stdout(io.StringIO()):
             folder=Path(tmp)/'misc'/'Old Blitz'
@@ -46,3 +46,25 @@ class BlitzTests(unittest.TestCase):
                 self.assertEqual(len(plan['missions']),count)
             self.assertFalse((folder/'blitz_report.json').exists())
             self.assertFalse((Path(tmp)/'batch').exists())
+
+    def test_missing_config_uses_verified_main_snapshot_without_writing_to_main(self):
+        from gardens.blitz import load_blitz_names
+        from types import SimpleNamespace
+        args=SimpleNamespace(offline=False,remote_config=None)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                patch('gardens.blitz.catalogue_sources',return_value={'warning':'network unavailable'}), \
+                patch('gardens.blitz._cached_discovery',return_value={'config_path':'main.json'}), \
+                patch('gardens.blitz.load_official_names',return_value={'status':'available'}) as load:
+            root=Path(tmp)
+            load_blitz_names(args,root,root/'cache',{},None,[])
+            load.assert_called_once_with(root/'cache',None,'main.json',[],False,blitz=True)
+
+    def test_no_snapshot_shows_original_failure_and_recovery(self):
+        from gardens.blitz import load_blitz_names
+        from types import SimpleNamespace
+        stream=io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(stream), \
+                patch('gardens.blitz.catalogue_sources',return_value={'warning':'HTTP 503'}), \
+                self.assertRaisesRegex(ValueError,'short output'):
+            load_blitz_names(SimpleNamespace(offline=False,remote_config=None),Path(tmp),Path(tmp)/'cache',{},None,[])
+        self.assertIn('HTTP 503',stream.getvalue())

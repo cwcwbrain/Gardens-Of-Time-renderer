@@ -10,7 +10,7 @@ from .chapters import _by_id
 from .discovery import catalogue_sources
 from .download import Downloader, DownloadError, atomic_json
 from .names import _title, load_official_names, primary_roster
-from .scene_finder import (_control_path, _destination, _finder_lock, _index, _plain,
+from .scene_finder import (_cached_discovery, _control_path, _destination, _finder_lock, _index, _plain,
                            _read_index, _save_index, _valid_images, _verified_manager)
 from .scenes import Scene, match_scenes, read_scenes, variant_id
 
@@ -56,6 +56,30 @@ def blitz_roster(tree, titles):
     return sorted(entries,key=lambda entry:(entry['order'],entry['mission_id']))
 
 
+def load_blitz_names(args,out,cache,manifest,client,base):
+    discovery = catalogue_sources(manifest,cache,client,args.offline,args.remote_config)
+    if discovery.get('warning'):
+        print('Blitz config warning:',discovery['warning'],flush=True)
+    if not discovery.get('config_path'):
+        discovery = _cached_discovery(manifest,[out],client,args.remote_config)
+        if discovery.get('config_path'):
+            print('Using verified remote config from the main output cache.',flush=True)
+    if not discovery.get('config_path'):
+        raise ValueError('Blitz needs a verified production config. Run online without --offline '
+                         'and try a short output path such as C:/GOT. See the config warning above.')
+    # Online metadata downloads must stay in the isolated Blitz cache.
+    # Offline, either cache may contain only a partial earlier attempt.
+    errors = []
+    for source in ([cache,out] if args.offline else [cache]):
+        if args.offline and not (source/'chapter_metadata').is_dir():
+            continue
+        names = load_official_names(source,client,discovery['config_path'],base,args.offline,blitz=True)
+        if names['status'] == 'available':
+            return names
+        errors.extend(names['source_issues'])
+    raise ValueError('; '.join(errors) or 'No verified Blitz metadata cache. Run once without --offline.')
+
+
 def run_blitz(args):
     out = _plain(args.output.resolve())
     root = _plain(out/'misc'/'Old Blitz')
@@ -67,11 +91,7 @@ def run_blitz(args):
         saved = _read_index(root)
         for path in cache.rglob('*'):
             _control_path(path)
-        source = out if args.offline and not (cache/'chapter_metadata').exists() else cache
-        discovery = catalogue_sources(manifest,source,client,args.offline,args.remote_config)
-        names = load_official_names(source,client,discovery.get('config_path'),base,args.offline,blitz=True)
-        if names['status'] != 'available':
-            raise ValueError('; '.join(names['source_issues']))
+        names = load_blitz_names(args,out,cache,manifest,client,base)
         entries = [e for e in names['entries'] if args.include_replays or not e['replay']]
         report = dict(missions=entries,provenance=names['provenance'],results=[])
         path = _control_path(root/('blitz_plan.json' if args.plan_only else 'blitz_report.json'))

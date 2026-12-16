@@ -952,6 +952,17 @@ missing inputs, pending jobs and errors. misc_scene_index.csv lists worker
 attempts. Incomplete previews remain under incomplete. No chapter checkpoint
 is needed. Chapter exports and the main batch are left alone.
 
+If config discovery fails, check the Blitz config warning. The renderer can
+reuse a verified snapshot in the main output folder. For a fresh online
+attempt with a shorter Windows path, run
+
+```cmd
+python gardens_renderer.py --old-blitz --output "%USERPROFILE%\GOT" --plan-only
+```
+
+Remove `--plan-only` to render into `%USERPROFILE%\GOT\misc\Old Blitz`.
+Leave the existing output and checkpoints in place.
+
 The command joins the production Blitz story memberships to mode 9 missions,
 scene IDs and official English mission titles. It excludes scenes that are
 also available in the main chapters. The tested catalogue contained 14

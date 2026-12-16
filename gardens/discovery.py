@@ -57,7 +57,10 @@ def discover(url,out,client,offline=False):
     if offline:
         info,path,digest=cached()
         return {**info,'source':'cached_remote_config','remote_config_url':url,'config_path':str(path),'config_sha256':digest}
-    path=folder/('snapshot_'+uuid.uuid4().hex+'.json')
+    # Downloader appends .verified.json.tmp. Leave room for that suffix on
+    # Windows even when the archive was extracted into two nested folders.
+    # current.json records the filename, so old long snapshots remain readable.
+    path=folder/(uuid.uuid4().hex[:16]+'.json')
     try:
         client.fetch(url,path,lambda p:production_catalogues(p.read_bytes()))
         info=production_catalogues(path.read_bytes());digest=sha256(path)

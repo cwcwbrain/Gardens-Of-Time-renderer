@@ -20,6 +20,14 @@ class Client:
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_blitz_windows_receipt_fits_nested_download_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config=discover(URL,tmp,Client(FIXTURE.read_bytes()))
+            relative=Path(config['config_path']).relative_to(tmp)
+            folder='Gardens-Of-Time-renderer-renderer-only'
+            windows=f'C:/Users/guest/Downloads/{folder}/{folder}/output/misc/Old Blitz/_cache'
+            self.assertLess(len(f'{windows}/{relative}.verified.json.tmp'),260)
+
     def test_real_config_production_only_and_new_catalogue13(self):
         raw=json.loads(FIXTURE.read_text())
         extra={'catalogProjectName':'ISO 01','URLInfo_Prod':{'URL':'https://unrelated.test/','catalogName':'iso.json'}}
