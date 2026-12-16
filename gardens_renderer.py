@@ -101,6 +101,8 @@ def main(argv=None):
     p.add_argument('--remote-config', help='Override the game loading-config URL for production HO catalogue discovery')
     p.add_argument('--scenes', type=Path, default=ROOT / 'data/Sheet2_chronology_fixed.csv')
     select = p.add_mutually_exclusive_group(required=True)
+    select.add_argument('--old-blitz',action='store_true',help='Render non-chapter Blitz missions in output/misc/Old Blitz')
+    p.add_argument('--include-replays',action='store_true',help='With --old-blitz, also include Blitz missions reused in chapters')
     select.add_argument('--all', action='store_true')
     select.add_argument('--test-all', action='store_true', help='Test every scene/version with isolated workers and resumable reports')
     select.add_argument('--retry-incomplete', action='store_true', help='Retry only incomplete versions from the existing output checkpoint; preserve all other results')
@@ -131,6 +133,18 @@ def main(argv=None):
     p.add_argument('--property', action='append', default=[], metavar='NAME=VALUE', help='Verified Unity runtime property; never guessed')
     p.add_argument('--experimental-modes', action='store_true', help='Attempt static FTD/STD/FTO previews, always marked incomplete')
     args = p.parse_args(arguments)
+    if args.include_replays and not args.old_blitz:
+        p.error('--include-replays requires --old-blitz')
+    if args.old_blitz:
+        if (args.index_only or args.open_folder or args.named_output or args.include_pending or
+                args.refresh_poses or args.refresh_solutions or args.experimental_modes):
+            p.error('Incompatible option for --old-blitz')
+        if args.offline and args.refresh_catalogues:
+            p.error('--offline cannot refresh catalogues')
+        if args.retries<0 or any(v is not None and v<=0 for v in (args.test_timeout,args.timeout,args.test_limit,args.frame)):
+            p.error('Timeouts, frame and limit must be positive and retries non-negative')
+        from gardens.blitz import run_blitz
+        return run_blitz(args)
     if args.find_scene is not None:
         if (args.render or args.index_only or args.plan_only or args.retry_failed or args.include_pending or
                 args.refresh_solutions or args.refresh_poses or args.named_output is not None or args.test_limit is not None):

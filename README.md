@@ -936,3 +936,39 @@ Removing a clue also removes its pointer. All edits are custom previews with
 exit code 1 even if every clue remains visible. Invalid requests return 2.
 Manual selections are local to that invocation and never applied to updates
 or named exports.
+
+## Old Blitz scenes
+
+From Windows Command Prompt in the extracted renderer folder, run
+
+```cmd
+python gardens_renderer.py --old-blitz --output output
+```
+
+Open `output\misc\Old Blitz`. Each official title has a folder with separate
+variant directories. Passing variants contain scene_empty.png,
+scene_complete.png and scene_solution.png. Check blitz_report.json for
+missing inputs, pending jobs and errors. misc_scene_index.csv lists worker
+attempts. Incomplete previews remain under incomplete. No chapter checkpoint
+is needed. Chapter exports and the main batch are left alone.
+
+The command joins the production Blitz story memberships to mode 9 missions,
+scene IDs and official English mission titles. It excludes scenes that are
+also available in the main chapters. The tested catalogue contained 14
+standalone scene IDs with 16 bundle variants. The literal blitz_invisible_old
+story was empty, so the command checks all three official Blitz story groups.
+For the full Blitz roster including chapter replays, append
+`--include-replays`. The count can change with live game updates.
+
+Preview the list without downloading scene bundles or rendering images
+
+```cmd
+python gardens_renderer.py --old-blitz --plan-only --output output
+```
+
+The plan saves blitz_plan.json separately. Add `--test-limit 1` to the render
+command to attempt one new scene and its variants. Repeat the render command
+to reuse verified passes with unchanged renderer code and inputs. A changed
+or failed attempt gets a fresh folder. The command returns 1 if any variants
+are pending, failed, blocked or incomplete. Use `--offline` with verified
+cached metadata and assets. These are static snapshots, without timed gameplay.

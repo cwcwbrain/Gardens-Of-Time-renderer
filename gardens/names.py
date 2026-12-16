@@ -257,7 +257,7 @@ def _validate_localization(path):
         raise ValueError('Official localization contains no verified titles')
 
 
-def load_official_names(out, client, config_path, scenes, offline=False, include_all_primary=False):
+def load_official_names(out, client, config_path, scenes, offline=False, include_all_primary=False, blitz=False):
     """Load verified production naming resources; never rename or render files."""
     provenance = {}
     roster_summary = None
@@ -292,6 +292,10 @@ def load_official_names(out, client, config_path, scenes, offline=False, include
             provenance['localizations'][kind] = {'catalog_assets_key': key, 'url': url,
                 'path': str(path), 'sha256': sha256(path),
                 'source': 'verified_cache' if offline else 'live_localization'}
+        if blitz:
+            from .blitz import blitz_roster
+            return {'status':'available','entries':blitz_roster(tree,localizations['missions']),
+                    'provenance':provenance}
         report = build_name_map(scenes, tree, localizations['scenes'], localizations['missions'], localizations['stories'])
         report['provenance'] = provenance
         if roster_summary is not None:
